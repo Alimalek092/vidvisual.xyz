@@ -15,6 +15,7 @@ import { sendUserLimitUpgradeEmail } from '@/lib/email';
 export const maxDuration = 60;
 
 export async function POST(request) {
+  try {
   let user = await getUser(request);
   let isGuest = false;
   let activeGuestId = null;
@@ -122,11 +123,20 @@ export async function POST(request) {
   }
 
   if (!data) {
-    let transcript;
-    try {
-      transcript = await getTranscript(videoId, language || 'en');
-    } catch (err) {
-      console.warn('[Generate Route] Transcript extraction failed for', videoId, ':', err?.message || err);
+    let transcript = null;
+    const [transcriptSettled, titleSettled] = await Promise.allSettled([
+      getTranscript(videoId, language || 'en'),
+      getVideoTitle(videoId),
+    ]);
+
+    if (transcriptSettled.status === 'fulfilled') {
+      transcript = transcriptSettled.value;
+    } else {
+      console.warn('[Generate Route] Transcript extraction failed for', videoId, ':', transcriptSettled.reason?.message || transcriptSettled.reason);
+    }
+
+    if (titleSettled.status === 'fulfilled' && titleSettled.value) {
+      ytTitle = titleSettled.value;
     }
 
     // Secondary Golden Sample check if transcript failed
@@ -138,7 +148,7 @@ export async function POST(request) {
 
     // Graceful topic recovery: If captions are disabled or blocked, synthesize from title
     if (!data && (!transcript || !transcript.text || transcript.text.length < 50)) {
-      ytTitle = await getVideoTitle(videoId);
+      if (!ytTitle) ytTitle = await getVideoTitle(videoId);
       const fallbackTopic = ytTitle || `YouTube Video (${videoId})`;
       transcript = {
         text: `Topic & Educational Lecture: "${fallbackTopic}". Video URL: https://www.youtube.com/watch?v=${videoId}. Provide a comprehensive, in-depth visual whiteboard study summary, core concepts, mind map hierarchy, and actionable takeaways for this topic.`,
@@ -155,7 +165,7 @@ export async function POST(request) {
         : rawModel;
 
       try {
-        data = await summarize(transcript.text, model, language || 'auto');
+        data = await summarize(transcript.text, model, language || 'auto', ytTitle || '');
         data.minutes = transcript.minutes;
       } catch (e) {
         console.error('[Generate Route] Summarization failed:', e?.message || e);
@@ -278,4 +288,11 @@ export async function POST(request) {
   }
 
   return response;
+  } catch (err) {
+    console.error('[Generate Route] Unhandled error:', err?.message || err);
+    return NextResponse.json(
+      { error: err?.message || 'Unexpected server error while preparing visuals. Please try again.' },
+      { status: 500 }
+    );
+  }
 }

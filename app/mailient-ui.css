@@ -1992,3 +1992,21 @@ html:not([data-theme='dark']) .podcast-timeline-item {
     gap: 6px !important;
   }
 }
+
+
+/* ── Z11. FAQ SECTION — Center heading and accordion cards ───────────────── */
+.faq {
+  text-align: center !important;
+}
+.faq h2 {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 24px !important;
+}
+.faq details {
+  margin: 12px auto !important;
+  max-width: 760px !important;
+  width: 100% !important;
+  text-align: left !important;
+}

@@ -5,6 +5,25 @@ import Link from 'next/link';
 import { supabase, authFetch } from '@/lib/supabaseClient';
 import UpgradeModal from '@/components/UpgradeModal';
 
+function normalizeYouTubeUrl(input) {
+  const raw = (input || '').trim();
+  if (!raw) return '';
+  if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) {
+    return `https://www.youtube.com/watch?v=${raw}`;
+  }
+  if (/^https?:\/\//i.test(raw)) {
+    return raw;
+  }
+  return `https://${raw}`;
+}
+
+function getCurrentMondayMs() {
+  const now = new Date();
+  const day = now.getUTCDay();
+  const diff = day === 0 ? 6 : day - 1;
+  return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - diff, 0, 0, 0, 0);
+}
+
 export default function HomeHeroGenerator() {
   const router = useRouter();
   const [url, setUrl] = useState('');
@@ -14,49 +33,90 @@ export default function HomeHeroGenerator() {
   const [stepText, setStepText] = useState('');
   const [error, setError] = useState('');
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitData, setLimitData] = useState({ used: 3, limit: 3, resetInfo: null });
+  const [limitData, setLimitData] = useState({ used: 0, limit: 3, resetInfo: null });
   const [hasHitLimit, setHasHitLimit] = useState(false);
 
-  // Ensure persistent guest ID exists in localStorage and cookie
+  // Ensure persistent guest ID exists and sync live weekly quota
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      let gid = localStorage.getItem('vv_guest_id');
-      if (!gid) {
-        gid = crypto.randomUUID();
-        localStorage.setItem('vv_guest_id', gid);
-      }
-      // Ensure cookie is synced for server-side read
-      document.cookie = `vv_guest_id=${gid}; path=/; max-age=31536000; SameSite=Lax`;
+    if (typeof window === 'undefined') return;
 
-      // Check if user previously hit limit — auto-clear on Monday recharge
-      const storedLimit = localStorage.getItem('vv_limit_hit');
-      if (storedLimit) {
-        const ts = Number(storedLimit);
-        const now = Date.now();
-        // Calculate current Monday 00:00 UTC
-        const d = new Date(now);
-        const day = d.getUTCDay();
-        const diff = day === 0 ? 6 : day - 1;
-        const monday = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - diff, 0, 0, 0, 0));
-        if (!ts || ts < monday.getTime()) {
-          // Stored flag is from a previous week — clear it (Monday recharge)
-          localStorage.removeItem('vv_limit_hit');
-        } else {
-          setHasHitLimit(true);
-        }
+    let gid = localStorage.getItem('vv_guest_id');
+    if (!gid) {
+      gid = crypto.randomUUID();
+      localStorage.setItem('vv_guest_id', gid);
+    }
+    document.cookie = `vv_guest_id=${gid}; path=/; max-age=31536000; SameSite=Lax`;
+
+    const mondayMs = getCurrentMondayMs();
+
+    // Instant localStorage hydration with Monday reset check
+    try {
+      const savedUsage = JSON.parse(localStorage.getItem('vv_guest_usage') || 'null');
+      if (savedUsage && savedUsage.ts >= mondayMs) {
+        const usedVal = Number(savedUsage.used) || 0;
+        const limitVal = Number(savedUsage.limit) || 3;
+        setLimitData((prev) => ({ ...prev, used: usedVal, limit: limitVal }));
+        if (usedVal >= limitVal) setHasHitLimit(true);
+      } else if (savedUsage) {
+        localStorage.removeItem('vv_guest_usage');
+      }
+    } catch {}
+
+    const storedLimit = localStorage.getItem('vv_limit_hit');
+    if (storedLimit) {
+      const ts = Number(storedLimit);
+      if (!ts || ts < mondayMs) {
+        localStorage.removeItem('vv_limit_hit');
+      } else {
+        setHasHitLimit(true);
       }
     }
+
+    // Authoritative server sync so count always reflects real DB usage
+    (async () => {
+      try {
+        const { data: sessionData } = await supabase().auth.getSession();
+        const res = sessionData?.session
+          ? await authFetch('/api/guest/usage')
+          : await fetch('/api/guest/usage', { headers: { 'x-guest-id': gid } });
+        if (!res.ok) return;
+        const usageJson = await res.json().catch(() => null);
+        if (!usageJson || typeof usageJson.used !== 'number') return;
+
+        const usedVal = usageJson.used;
+        const limitVal = usageJson.limit || 3;
+        setLimitData({
+          used: usedVal,
+          limit: limitVal,
+          resetInfo: usageJson.resetInfo || null,
+        });
+        const hit = usedVal >= limitVal && !(usageJson.credits > 0);
+        setHasHitLimit(hit);
+
+        localStorage.setItem('vv_guest_usage', JSON.stringify({ used: usedVal, limit: limitVal, ts: Date.now() }));
+        if (hit) {
+          localStorage.setItem('vv_limit_hit', String(Date.now()));
+        } else {
+          localStorage.removeItem('vv_limit_hit');
+        }
+      } catch {}
+    })();
   }, []);
 
   async function handleGenerate(e) {
     e.preventDefault();
-    if (!url.trim()) return;
+    const cleanUrl = normalizeYouTubeUrl(url);
+    if (!cleanUrl) {
+      setError('Please paste a YouTube video link to summarize.');
+      return;
+    }
 
     if (hasHitLimit) {
       setShowUpgradeModal(true);
       return;
     }
 
+    setUrl(cleanUrl);
     setError('');
     setBusy(true);
     setStepText('🔍 Reading video transcript & captions…');
@@ -79,12 +139,12 @@ export default function HomeHeroGenerator() {
       const res = sessionData?.session
         ? await authFetch('/api/generate', {
             method: 'POST',
-            body: JSON.stringify({ url, format, language }),
+            body: JSON.stringify({ url: cleanUrl, format, language }),
           })
         : await fetch('/api/generate', {
             method: 'POST',
             headers,
-            body: JSON.stringify({ url, format, language }),
+            body: JSON.stringify({ url: cleanUrl, format, language }),
           });
 
       const json = await res.json().catch(() => ({}));
@@ -95,27 +155,48 @@ export default function HomeHeroGenerator() {
       if (!res.ok) {
         setBusy(false);
         if (json.code === 'LIMIT') {
+          const usedVal = json.used || 3;
+          const limitVal = json.limit || 3;
           setLimitData({
-            used: json.used || 3,
-            limit: json.limit || 3,
+            used: usedVal,
+            limit: limitVal,
             resetInfo: json.resetInfo || null,
           });
           setHasHitLimit(true);
           if (typeof window !== 'undefined') {
             localStorage.setItem('vv_limit_hit', String(Date.now()));
+            localStorage.setItem('vv_guest_usage', JSON.stringify({ used: usedVal, limit: limitVal, ts: Date.now() }));
           }
           setShowUpgradeModal(true);
           return;
         }
-        setError(json.error || 'Failed to generate visual summary. Please try another video.');
+        const fallbackMsg = res.status === 504
+          ? 'Video processing timed out. Please try again or try another video.'
+          : 'Failed to generate visual summary. Please try another video.';
+        setError(json.error || fallbackMsg);
         return;
+      }
+
+      // Persist updated weekly usage immediately
+      const nextUsed = typeof json.used === 'number' ? json.used : limitData.used + 1;
+      const nextLimit = json.limit || limitData.limit || 3;
+      setLimitData({
+        used: nextUsed,
+        limit: nextLimit,
+        resetInfo: json.resetInfo || limitData.resetInfo,
+      });
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('vv_guest_usage', JSON.stringify({ used: nextUsed, limit: nextLimit, ts: Date.now() }));
+        if (nextUsed >= nextLimit && !(json.credits > 0)) {
+          localStorage.setItem('vv_limit_hit', String(Date.now()));
+        }
       }
 
       // Record in local history if guest
       if (json.isGuest && typeof window !== 'undefined') {
         try {
           const history = JSON.parse(localStorage.getItem('vv_guest_history') || '[]');
-          history.unshift({ id: json.id, url, format, createdAt: new Date().toISOString() });
+          history.unshift({ id: json.id, url: cleanUrl, format, createdAt: new Date().toISOString() });
           localStorage.setItem('vv_guest_history', JSON.stringify(history.slice(0, 10)));
         } catch {}
       }
@@ -190,8 +271,11 @@ export default function HomeHeroGenerator() {
           {/* URL Input */}
           <div style={{ position: 'relative' }}>
             <input
-              type="url"
-              required
+              type="text"
+              inputMode="url"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               placeholder="Paste any YouTube video or podcast URL…"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
@@ -327,7 +411,9 @@ export default function HomeHeroGenerator() {
 
         {/* 1-Click Instant Value Bar */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginTop: '12px', paddingTop: '10px', borderTop: '1px dashed var(--line)', fontSize: '0.82rem' }}>
-          <span className="muted">3 free summaries/week · Instant output</span>
+          <span className="muted">
+            {Math.max(0, (limitData.limit || 3) - (limitData.used || 0))} of {limitData.limit || 3} free summaries left this week · Instant output
+          </span>
           <Link href="/summary/LG53Vxum0as" className="instant-demo-link">
             ▶ View Live Interactive Example &rarr;
           </Link>
@@ -390,7 +476,7 @@ export default function HomeHeroGenerator() {
 
         {/* Trust & Guarantee Strip */}
         <div style={{ marginTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '0.82rem', color: 'var(--ink-soft)' }}>
-          <span>✨ <strong>3 free summaries every week</strong></span>
+          <span>✨ <strong>{Math.max(0, (limitData.limit || 3) - (limitData.used || 0))} of {limitData.limit || 3} free summaries left</strong></span>
           <span>⚡ Under 20s turnaround</span>
           <span>🔒 Zero card or login required</span>
         </div>

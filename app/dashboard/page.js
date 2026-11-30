@@ -66,12 +66,20 @@ export default function Dashboard() {
 
   async function generate(e) {
     e.preventDefault();
+    const raw = (url || '').trim();
+    if (!raw) return setError('Please paste a YouTube link.');
+    const cleanUrl = /^[a-zA-Z0-9_-]{11}$/.test(raw)
+      ? `https://www.youtube.com/watch?v=${raw}`
+      : /^https?:\/\//i.test(raw)
+        ? raw
+        : `https://${raw}`;
+    setUrl(cleanUrl);
     setError('');
     setBusy(true);
     try {
       const res = await authFetch('/api/generate', {
         method: 'POST',
-        body: JSON.stringify({ url, format, language }),
+        body: JSON.stringify({ url: cleanUrl, format, language }),
       });
       const json = await res.json().catch(() => ({}));
       setBusy(false);
@@ -81,7 +89,10 @@ export default function Dashboard() {
           setShowUpgradeModal(true);
           return setError(json.error || 'You reached your weekly limit. Free allowances recharge on every Monday of every week.');
         }
-        return setError(json.error || 'Something went wrong. Please try again.');
+        const fallbackMsg = res.status === 504
+          ? 'Video processing timed out. Please try again or try another video.'
+          : 'Something went wrong. Please try again.';
+        return setError(json.error || fallbackMsg);
       }
       router.push(`/summary/${json.id}`);
     } catch (err) {
@@ -151,7 +162,8 @@ export default function Dashboard() {
         <h1 className="vv-hand">Make a visual</h1>
         <form className="gen" onSubmit={generate}>
           <input
-            type="url" required placeholder="https://www.youtube.com/watch?v=…"
+            type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+            placeholder="https://www.youtube.com/watch?v=…"
             value={url} onChange={(e) => setUrl(e.target.value)} aria-label="YouTube link"
           />
           <div className="seg" role="radiogroup" aria-label="Format">
