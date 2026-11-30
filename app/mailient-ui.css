@@ -2010,3 +2010,108 @@ html:not([data-theme='dark']) .podcast-timeline-item {
   width: 100% !important;
   text-align: left !important;
 }
+
+
+/* ── Z12. NO HERO TEXT GLOW, TINTED BLUE CARDS, NO CTA GLOW, WHITE TEXT ON BLUE TAGS ─ */
+
+/* 1. Hero text — crisp solid color, zero glow or gradient fade */
+html[data-theme='dark'] .hero h1,
+html[data-theme='dark'] .hero-copy h1,
+.hero h1,
+.hero-copy h1 {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: unset !important;
+  background-clip: unset !important;
+  text-shadow: none !important;
+  filter: none !important;
+  color: #f4f4f5 !important;
+}
+
+html:not([data-theme='dark']) .hero h1,
+html:not([data-theme='dark']) .hero-copy h1 {
+  color: #0a0a0a !important;
+}
+
+.hero p,
+.hero-copy p {
+  text-shadow: none !important;
+}
+
+/* 2. Remove glow on primary CTA buttons */
+.btn-primary,
+.btn-primary:hover:not(:disabled),
+.hero-cta-glow,
+.hero-cta-glow:hover:not(:disabled),
+.nav .btn-primary {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.hero-cta-glow::after {
+  display: none !important;
+  animation: none !important;
+}
+
+.final {
+  box-shadow: none !important;
+}
+
+/* 3. Tinted deep blue/indigo cards (dark mode) matching reference UI */
+html[data-theme='dark'] .hero-generator-box,
+html[data-theme='dark'] .hero-generator-box.glass-hero-card,
+html[data-theme='dark'] .info-card,
+html[data-theme='dark'] .stat-pill,
+html[data-theme='dark'] .plan,
+html[data-theme='dark'] .answer-box,
+html[data-theme='dark'] .podcast-showcase,
+html[data-theme='dark'] .podcast-timeline-item,
+html[data-theme='dark'] .faq details,
+html[data-theme='dark'] .comparison-wrap,
+html[data-theme='dark'] .library li,
+html[data-theme='dark'] .modal-card,
+html[data-theme='dark'] .final {
+  background: linear-gradient(180deg, rgba(16, 22, 42, 0.94) 0%, rgba(10, 14, 28, 0.98) 100%) !important;
+  border: 1px solid rgba(110, 142, 255, 0.18) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark'] .info-card:hover,
+html[data-theme='dark'] .stat-pill:hover,
+html[data-theme='dark'] .plan:hover,
+html[data-theme='dark'] .faq details:hover,
+html[data-theme='dark'] .faq details[open],
+html[data-theme='dark'] .library li:hover {
+  background: linear-gradient(180deg, rgba(20, 28, 54, 0.96) 0%, rgba(12, 17, 34, 0.99) 100%) !important;
+  border-color: rgba(110, 142, 255, 0.34) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark'] .plan-hot {
+  background: linear-gradient(180deg, rgba(22, 34, 68, 0.96) 0%, rgba(12, 18, 36, 0.99) 100%) !important;
+  border-color: rgba(47, 107, 255, 0.45) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark'] .hero-generator-box input,
+html[data-theme='dark'] .hero-generator-box select,
+html[data-theme='dark'] .hero-generator-box .seg {
+  background: rgba(20, 27, 48, 0.85) !important;
+  border-color: rgba(110, 142, 255, 0.18) !important;
+}
+
+html[data-theme='dark'] .quick-sample-chip {
+  background: rgba(24, 32, 56, 0.85) !important;
+  border-color: rgba(110, 142, 255, 0.18) !important;
+}
+
+html[data-theme='dark'] .hero-generator-box .seg button.on {
+  background: #f4f4f5 !important;
+  color: #0a0a0a !important;
+}
+
+/* 4. Never black text on blue plan-tag badges */
+.plan-tag,
+.plan-tag * {
+  color: #ffffff !important;
+}

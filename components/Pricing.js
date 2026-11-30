@@ -120,7 +120,7 @@ export default function Pricing({ current, onSelect, busy, href = '/register' })
               {p.popular ? <span className="plan-tag">Most popular</span> : null}
               {id === 'unlimited' ? <span className="plan-tag plan-tag-value">Best value</span> : null}
               {p.badge && !p.popular && id !== 'unlimited' ? (
-                <span className="plan-tag" style={{ background: '#f59e0b', color: '#1e293b' }}>
+                <span className="plan-tag" style={{ background: '#2f6bff', color: '#ffffff' }}>
                   {p.badge}
                 </span>
               ) : null}
