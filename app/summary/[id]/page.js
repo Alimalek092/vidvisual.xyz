@@ -38,17 +38,23 @@ export default function SummaryPage({ params }) {
         // Direct client-side Golden Sample fallback
         if (GOLDEN_SAMPLES && GOLDEN_SAMPLES[params.id]) {
           const sampleData = GOLDEN_SAMPLES[params.id];
+          const urlFormat =
+            typeof window !== 'undefined'
+              ? new URLSearchParams(window.location.search).get('format')
+              : null;
+          const activeFormat = urlFormat === 'infographic' ? 'infographic' : 'whiteboard';
           return setState({
             summary: {
               id: params.id,
               video_id: params.id,
               video_url: `https://www.youtube.com/watch?v=${params.id}`,
               title: sampleData.title,
-              format: 'whiteboard',
+              format: activeFormat,
               data: sampleData,
             },
             plan: getPlan('free'),
             isGuest: !sessionData?.session,
+            isSamplePreview: true,
           });
         }
 

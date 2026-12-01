@@ -5,6 +5,20 @@ import Link from 'next/link';
 import { supabase, authFetch } from '@/lib/supabaseClient';
 import UpgradeModal from '@/components/UpgradeModal';
 
+const SAMPLE_VIDEO_IDS = new Set(['UF8uR6Z6KLc', 'LG53Vxum0as', '5eW6Eagr9XA', 'WUvTyaaNkzM']);
+
+function extractClientVideoId(input) {
+  const raw = (input || '').trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+  const youtuBe = raw.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/i);
+  if (youtuBe) return youtuBe[1];
+  const vParam = raw.match(/[?&]v=([a-zA-Z0-9_-]{11})/i);
+  if (vParam) return vParam[1];
+  const pathId = raw.match(/(?:embed|shorts|live|v)\/([a-zA-Z0-9_-]{11})/i);
+  if (pathId) return pathId[1];
+  return null;
+}
+
 function normalizeYouTubeUrl(input) {
   const raw = (input || '').trim();
   if (!raw) return '';
@@ -108,6 +122,17 @@ export default function HomeHeroGenerator() {
     const cleanUrl = normalizeYouTubeUrl(url);
     if (!cleanUrl) {
       setError('Please paste a YouTube video link to summarize.');
+      return;
+    }
+
+    // Instant zero-quota route for pre-generated landing page samples
+    const vid = extractClientVideoId(cleanUrl);
+    if (vid && SAMPLE_VIDEO_IDS.has(vid) && (language === 'auto' || language === 'English')) {
+      setUrl(cleanUrl);
+      setError('');
+      setBusy(true);
+      setStepText('⚡ Opening pre-generated sample (0 weekly quota used)…');
+      router.push(`/summary/${vid}?format=${encodeURIComponent(format)}&sample=1`);
       return;
     }
 

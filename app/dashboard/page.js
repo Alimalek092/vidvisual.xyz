@@ -94,7 +94,7 @@ export default function Dashboard() {
           : 'Something went wrong. Please try again.';
         return setError(json.error || fallbackMsg);
       }
-      router.push(`/summary/${json.id}`);
+      router.push(json.isSample ? `/summary/${json.id}?format=${encodeURIComponent(format)}&sample=1` : `/summary/${json.id}`);
     } catch (err) {
       setBusy(false);
       const raw = (err?.message || '').toLowerCase();

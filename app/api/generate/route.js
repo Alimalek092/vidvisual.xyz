@@ -64,6 +64,30 @@ export async function POST(request) {
   }
 
   const isFeaturedSample = Boolean(GOLDEN_SAMPLES[videoId]);
+  const isDefaultSampleLang = !language || language === 'auto' || language === 'English';
+
+  // Instant zero-quota bypass for pre-generated landing page samples (never burns weekly allowance or credits)
+  if (isFeaturedSample && isDefaultSampleLang) {
+    const response = NextResponse.json({
+      id: videoId,
+      isGuest,
+      isSample: true,
+      guestId: activeGuestId,
+      used,
+      limit: plan.weekly,
+      credits,
+      resetInfo,
+    });
+    if (isGuest && activeGuestId) {
+      response.cookies.set('vv_guest_id', activeGuestId, {
+        path: '/',
+        maxAge: 365 * 24 * 60 * 60,
+        sameSite: 'lax',
+        httpOnly: false,
+      });
+    }
+    return response;
+  }
 
   // Allowance & Credit Logic:
   // 1. If within weekly free allowance (used < plan.weekly), let it generate free.
