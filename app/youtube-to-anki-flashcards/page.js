@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Visual from '@/components/Visual';
 import HomeHeroGenerator from '@/components/HomeHeroGenerator';
 import { SAMPLE } from '@/lib/sample';
+import LaunchBadges from '@/components/LaunchBadges';
 
 const SITE_URL = 'https://www.vidvisual.xyz';
 
@@ -204,6 +205,7 @@ export default function YouTubeToAnkiPage() {
         <span className="vv-hand brand-inline">
           <img src="/logo.png" alt="" className="brand-icon-sm" width="22" height="22" /> vidvisual
         </span>
+        <LaunchBadges />
         <div className="foot-links">
           <Link href="/">Home</Link>
           <Link href="/blog">Blog</Link>

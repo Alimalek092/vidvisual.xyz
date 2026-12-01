@@ -2115,3 +2115,78 @@ html[data-theme='dark'] .hero-generator-box .seg button.on {
 .plan-tag * {
   color: #ffffff !important;
 }
+
+
+/* ── Z13. LAUNCH BADGES — Exact uniform height, aspect-ratio lock & dark/light sync ─ */
+.foot-badges {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  max-width: 100% !important;
+}
+
+.launch-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 11px !important;
+  line-height: 0 !important;
+  text-decoration: none !important;
+  transition: transform 0.18s ease, opacity 0.18s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.launch-badge:hover {
+  transform: translateY(-2px) !important;
+}
+
+/* Lock uniform height with width: auto so natural aspect ratios NEVER distort */
+.launch-badge img {
+  height: 44px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* Light/Dark theme sync for MegaLaunch */
+html[data-theme='dark'] .megalaunch-badge img {
+  border: 1px solid rgba(110, 142, 255, 0.22) !important;
+}
+
+html:not([data-theme='dark']) .megalaunch-badge img {
+  filter: invert(0.93) hue-rotate(180deg) contrast(1.04) !important;
+  border: 1px solid rgba(10, 10, 10, 0.10) !important;
+}
+
+/* Mobile & small screens: keep exact proportions, slightly more compact */
+@media (max-width: 768px) {
+  .foot-badges {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .launch-badge img {
+    height: 38px !important;
+    width: auto !important;
+    max-width: 165px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .foot-badges {
+    gap: 8px !important;
+  }
+  .launch-badge img {
+    height: 34px !important;
+    width: auto !important;
+    max-width: 150px !important;
+  }
+}

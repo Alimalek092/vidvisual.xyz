@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HomeHeroGenerator from '@/components/HomeHeroGenerator';
+import LaunchBadges from '@/components/LaunchBadges';
 
 const SITE_URL = 'https://www.vidvisual.xyz';
 
@@ -209,6 +210,7 @@ export default function ArticleBestSummarizers() {
         <span className="vv-hand brand-inline">
           <img src="/logo.png" alt="" className="brand-icon-sm" width="22" height="22" /> vidvisual
         </span>
+        <LaunchBadges />
         <div className="foot-links">
           <Link href="/">Home</Link>
           <Link href="/compare">Compare</Link>

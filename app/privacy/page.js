@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
+import LaunchBadges from '@/components/LaunchBadges';
 
 export const metadata = {
   title: 'Privacy Policy · vidvisual',
@@ -116,6 +117,7 @@ export default function PrivacyPage() {
 
       <footer className="site-foot">
         <span className="vv-hand brand-inline"><img src="/logo.png" alt="" className="brand-icon-sm" width="22" height="22" /> vidvisual</span>
+        <LaunchBadges />
         <div className="foot-links">
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

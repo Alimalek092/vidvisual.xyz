@@ -5,6 +5,7 @@ import { WensityValueBento, WensityStepJourney, WensityAudienceBento } from '@/c
 import { TextHighlight, OrbitGlowButton, MorphingBlob, WensityAudioWaveform, WensityComparisonMatrix } from '@/components/WensityComponents';
 import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
+import LaunchBadges from '@/components/LaunchBadges';
 import Visual from '@/components/Visual';
 import Pricing from '@/components/Pricing';
 import HomeHeroGenerator from '@/components/HomeHeroGenerator';
@@ -306,47 +307,7 @@ export default function Home() {
 
       <footer className="site-foot">
         <span className="vv-hand brand-inline"><img src="/logo.png" alt="" className="brand-icon-sm" width="22" height="22" /> vidvisual</span>
-        <div className="foot-badges">
-          <a
-            href="https://tinylaunch.com"
-            target="_blank"
-            rel="noopener"
-            className="launch-badge tinylaunch-badge"
-            title="Featured on TinyLaunch"
-          >
-            <img
-              src="https://tinylaunch.com/tinylaunch_badge_featured_on.svg"
-              alt="TinyLaunch Badge"
-              width="202"
-              height="61"
-              style={{ width: '202px', height: 'auto' }}
-            />
-          </a>
-          <a
-            href="https://vibecodinglist.com/projects/vidvisual-turn-long-youtube-videos-into-beautiful?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=vidvisual-turn-long-youtube-videos-into-beautiful"
-            target="_blank"
-            rel="noopener"
-            className="launch-badge vcl-badge"
-            title="Featured on VibeCodingList"
-          >
-            <img
-              src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-light.png"
-              alt="Featured on VibeCodingList"
-              width="200"
-              height="51"
-              className="vcl-badge-light"
-              style={{ width: '200px', height: 'auto' }}
-            />
-            <img
-              src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png"
-              alt="Featured on VibeCodingList"
-              width="200"
-              height="51"
-              className="vcl-badge-dark"
-              style={{ width: '200px', height: 'auto' }}
-            />
-          </a>
-        </div>
+        <LaunchBadges />
         <div className="foot-links">
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
