@@ -2190,3 +2190,18 @@ html:not([data-theme='dark']) .megalaunch-badge img {
     max-width: 150px !important;
   }
 }
+
+
+/* Fix VibeCodingList light/dark toggle specificity after .launch-badge img */
+.launch-badge img.vcl-badge-dark {
+  display: none !important;
+}
+.launch-badge img.vcl-badge-light {
+  display: block !important;
+}
+html[data-theme='dark'] .launch-badge img.vcl-badge-light {
+  display: none !important;
+}
+html[data-theme='dark'] .launch-badge img.vcl-badge-dark {
+  display: block !important;
+}
