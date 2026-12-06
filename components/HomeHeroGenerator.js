@@ -98,7 +98,7 @@ export default function HomeHeroGenerator() {
         if (!usageJson || typeof usageJson.used !== 'number') return;
 
         const usedVal = usageJson.used;
-        const limitVal = usageJson.limit || 3;
+        const limitVal = usageJson.isGuest ? 3 : (usageJson.limit || 3);
         setLimitData({
           used: usedVal,
           limit: limitVal,
@@ -437,7 +437,7 @@ export default function HomeHeroGenerator() {
         {/* 1-Click Instant Value Bar */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginTop: '12px', paddingTop: '10px', borderTop: '1px dashed var(--line)', fontSize: '0.82rem' }}>
           <span className="muted">
-            {Math.max(0, (limitData.limit || 3) - (limitData.used || 0))} of {limitData.limit || 3} free summaries left this week · Instant output
+            {Math.max(0, (limitData.limit || 3) - (limitData.used || 0))} of {limitData.limit || 3} {(limitData.limit || 3) > 3 ? 'summaries' : 'free summaries'} left this week · Instant output
           </span>
           <Link href="/summary/LG53Vxum0as" className="instant-demo-link">
             ▶ View Live Interactive Example &rarr;
@@ -501,7 +501,7 @@ export default function HomeHeroGenerator() {
 
         {/* Trust & Guarantee Strip */}
         <div style={{ marginTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '0.82rem', color: 'var(--ink-soft)' }}>
-          <span>✨ <strong>{Math.max(0, (limitData.limit || 3) - (limitData.used || 0))} of {limitData.limit || 3} free summaries left</strong></span>
+          <span>✨ <strong>{Math.max(0, (limitData.limit || 3) - (limitData.used || 0))} of {limitData.limit || 3} {(limitData.limit || 3) > 3 ? 'summaries' : 'free summaries'} left</strong></span>
           <span>⚡ Under 20s turnaround</span>
           <span>🔒 Zero card or login required</span>
         </div>
