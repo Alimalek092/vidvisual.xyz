@@ -34,6 +34,9 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.vidvisual.xyz',
   },
+  other: {
+    'ranky-verification': 'acb235b135a478046e1aca8ba46dc377',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico?v=2' },
@@ -145,6 +148,7 @@ export default function RootLayout({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="ranky-verification" content="acb235b135a478046e1aca8ba46dc377" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
