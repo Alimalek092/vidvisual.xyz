@@ -116,31 +116,6 @@ const websiteJsonLd = {
   },
 };
 
-const softwareAppJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'vidvisual',
-  url: 'https://vidvisual.xyz',
-  applicationCategory: 'EducationalApplication',
-  operatingSystem: 'All Modern Web Browsers',
-  description:
-    'Turn long boring YouTube videos, multi-hour podcasts, and university lectures into scannable whiteboard notes and visual mind maps in under 20 seconds. Save 90% of watch time.',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    description: 'Free tier with 3 visual summaries every week forever',
-  },
-  featureList: [
-    'Whiteboard visual concept cards',
-    'Spatial relational mind maps',
-    '15 supported output languages',
-    'Instant generation without mandatory login',
-    'Key takeaways with actionable insights',
-    'Exportable visual notes (HD PNG and PDF)'
-  ],
-  screenshot: 'https://vidvisual.xyz/og-image.jpg',
-};
 
 export default function RootLayout({ children }) {
   return (
@@ -180,10 +155,6 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
         />
         <script
           async

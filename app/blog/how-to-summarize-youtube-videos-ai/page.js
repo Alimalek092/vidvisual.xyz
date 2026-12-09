@@ -32,6 +32,7 @@ export const metadata = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
+  image: `${SITE_URL}/og-image.jpg?v=3`,
   headline: 'How to Summarize YouTube Videos with AI in 20 Seconds',
   description:
     'A practical tutorial on using AI to extract key insights from long YouTube videos into visual whiteboard cards.',

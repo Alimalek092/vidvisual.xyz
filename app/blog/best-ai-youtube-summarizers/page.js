@@ -31,6 +31,7 @@ export const metadata = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
+  image: `${SITE_URL}/og-image.jpg?v=3`,
   headline: 'The Best AI YouTube Video Summarizers in 2026: Why Spatial Notes Beat Text',
   description:
     'Comparing the top AI tools for summarizing long YouTube videos into visual whiteboard cards and mind maps.',

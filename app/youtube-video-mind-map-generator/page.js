@@ -63,19 +63,10 @@ const FAQ_MINDMAP_GEN = [
 
 const appJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': 'WebPage',
   name: 'vidvisual - YouTube Video Mind Map Generator',
-  url: `${SITE_URL}/youtube-video-mind-map-generator`,
-  applicationCategory: 'EducationalApplication',
-  operatingSystem: 'All Modern Web Browsers',
-  description:
-    'Free AI YouTube video mind map generator that transforms videos, lectures, and podcasts into interactive concept maps in 20 seconds.',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-};
+  url: `${SITE_URL}/youtube-video-mind-map-generator`,  description:
+    'Free AI YouTube video mind map generator that transforms videos, lectures, and podcasts into interactive concept maps in 20 seconds.',};
 
 const faqJsonLd = {
   '@context': 'https://schema.org',

@@ -63,19 +63,10 @@ const FAQ_VISUAL = [
 
 const appJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': 'WebPage',
   name: 'vidvisual - AI Video Visual Summarizer',
-  url: `${SITE_URL}/video-visual-summarizer`,
-  applicationCategory: 'EducationalApplication',
-  operatingSystem: 'All Modern Web Browsers',
-  description:
-    'Free AI video visual summarizer that converts YouTube videos, podcasts, and lectures into whiteboard concept cards and visual mind maps in under 20 seconds.',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-};
+  url: `${SITE_URL}/video-visual-summarizer`,  description:
+    'Free AI video visual summarizer that converts YouTube videos, podcasts, and lectures into whiteboard concept cards and visual mind maps in under 20 seconds.',};
 
 const faqJsonLd = {
   '@context': 'https://schema.org',

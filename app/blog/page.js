@@ -69,6 +69,8 @@ const blogIndexJsonLd = {
   description: 'Articles and guides on AI video summarization, visual learning, and study workflows.',
   blogPost: ARTICLES.map((a) => ({
     '@type': 'BlogPosting',
+    image: `${SITE_URL}/og-image.jpg?v=3`,
+    publisher: { '@type': 'Organization', name: 'vidvisual', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
     headline: a.title,
     url: `${SITE_URL}/blog/${a.slug}`,
     description: a.description,

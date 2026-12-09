@@ -63,19 +63,10 @@ const FAQ_NOLOGIN = [
 
 const appJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': 'WebPage',
   name: 'vidvisual - Free YouTube Summarizer No Login',
-  url: `${SITE_URL}/free-youtube-summarizer-no-login`,
-  applicationCategory: 'EducationalApplication',
-  operatingSystem: 'All Modern Web Browsers (Chrome, Safari, Firefox, iOS, Android)',
-  description:
-    'Free AI YouTube video summarizer that works with zero login. Summarizes videos into whiteboard concept cards and mind maps in 20 seconds.',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-};
+  url: `${SITE_URL}/free-youtube-summarizer-no-login`,  description:
+    'Free AI YouTube video summarizer that works with zero login. Summarizes videos into whiteboard concept cards and mind maps in 20 seconds.',};
 
 const faqJsonLd = {
   '@context': 'https://schema.org',

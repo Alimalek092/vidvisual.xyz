@@ -31,6 +31,7 @@ export const metadata = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
+  image: `${SITE_URL}/og-image.jpg?v=3`,
   headline: 'How to Turn 2-Hour College Lectures into A+ Study Notes and PDFs',
   description:
     'A comprehensive study framework for university students using AI to distill long recorded lectures into visual whiteboard notes.',

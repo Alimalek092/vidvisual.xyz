@@ -81,28 +81,11 @@ const howToJsonLd = {
 
 const appJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': 'WebPage',
   name: 'vidvisual',
   url: 'https://vidvisual.xyz',
-  applicationCategory: 'EducationalApplication',
-  operatingSystem: 'All Modern Web Browsers (Chrome, Safari, Firefox, Edge)',
   description:
     'vidvisual is a free AI YouTube video summarizer that turns long boring YouTube videos, podcasts, and lectures into interactive whiteboard concept cards and visual mind maps in under 20 seconds.',
-  featureList: [
-    '20-second AI YouTube transcript summarization',
-    'Interactive vector mind map generator',
-    'Whiteboard concept cards breakdown',
-    'High-resolution JPG, HD PNG, and PDF exports',
-    'Multi-language caption support',
-    'Long-form video and podcast compression',
-    'Personal private visual library',
-  ],
-  offers: Object.values(PLANS).map((p) => ({
-    '@type': 'Offer',
-    name: p.name,
-    price: String(p.price),
-    priceCurrency: 'USD',
-  })),
 };
 
 
