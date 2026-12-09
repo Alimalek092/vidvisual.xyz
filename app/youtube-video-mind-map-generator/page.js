@@ -4,7 +4,7 @@ import HomeHeroGenerator from '@/components/HomeHeroGenerator';
 import { SAMPLE } from '@/lib/sample';
 import LaunchBadges from '@/components/LaunchBadges';
 
-const SITE_URL = 'https://www.vidvisual.xyz';
+const SITE_URL = 'https://vidvisual.xyz';
 
 export const metadata = {
   title: 'YouTube Video Mind Map Generator (AI) — Convert Videos to Mind Maps Free | vidvisual',

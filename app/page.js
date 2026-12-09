@@ -83,7 +83,7 @@ const appJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'vidvisual',
-  url: 'https://www.vidvisual.xyz',
+  url: 'https://vidvisual.xyz',
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'All Modern Web Browsers (Chrome, Safari, Firefox, Edge)',
   description:

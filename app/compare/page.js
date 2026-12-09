@@ -2,7 +2,7 @@ import Link from 'next/link';
 import HomeHeroGenerator from '@/components/HomeHeroGenerator';
 import LaunchBadges from '@/components/LaunchBadges';
 
-const SITE_URL = 'https://www.vidvisual.xyz';
+const SITE_URL = 'https://vidvisual.xyz';
 
 export const metadata = {
   title: 'Compare vidvisual vs NoteGPT, Eightify & ChatGPT (2026)',
