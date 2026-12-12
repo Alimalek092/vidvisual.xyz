@@ -4,7 +4,7 @@ import HomeHeroGenerator from '@/components/HomeHeroGenerator';
 import { SAMPLE } from '@/lib/sample';
 import LaunchBadges from '@/components/LaunchBadges';
 
-const SITE_URL = 'https://vidvisual.xyz';
+const SITE_URL = 'https://www.vidvisual.xyz';
 
 export const metadata = {
   title: 'YouTube Video Summarizer (AI) — Turn Any Video into Visual Notes in 20s',

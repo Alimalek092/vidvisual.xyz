@@ -83,7 +83,7 @@ const appJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'vidvisual',
-  url: 'https://vidvisual.xyz',
+  url: 'https://www.vidvisual.xyz',
   description:
     'vidvisual is a free AI YouTube video summarizer that turns long boring YouTube videos, podcasts, and lectures into interactive whiteboard concept cards and visual mind maps in under 20 seconds.',
 };

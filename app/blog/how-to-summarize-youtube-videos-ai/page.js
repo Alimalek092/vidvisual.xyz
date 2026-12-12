@@ -2,7 +2,7 @@ import Link from 'next/link';
 import HomeHeroGenerator from '@/components/HomeHeroGenerator';
 import LaunchBadges from '@/components/LaunchBadges';
 
-const SITE_URL = 'https://vidvisual.xyz';
+const SITE_URL = 'https://www.vidvisual.xyz';
 
 export const metadata = {
   title: 'How to Summarize YouTube Videos with AI in 20 Seconds (2026 Guide)',

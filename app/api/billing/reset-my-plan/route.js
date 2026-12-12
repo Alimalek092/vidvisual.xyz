@@ -5,7 +5,7 @@ export async function GET(request) {
   const user = await getUser(request);
   if (!user) {
     return NextResponse.json(
-      { error: 'Please log in to your account first at https://vidvisual.xyz/login' },
+      { error: 'Please log in to your account first at https://www.vidvisual.xyz/login' },
       { status: 401 }
     );
   }

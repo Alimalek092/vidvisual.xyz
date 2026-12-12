@@ -1,4 +1,4 @@
-const SITE_URL = 'https://vidvisual.xyz';
+const SITE_URL = 'https://www.vidvisual.xyz';
 
 export default function robots() {
   return {

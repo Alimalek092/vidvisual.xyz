@@ -5,7 +5,7 @@ import LaunchBadges from '@/components/LaunchBadges';
 export const metadata = {
   title: 'Terms of Service · vidvisual',
   description: 'Terms of Service for vidvisual — the rules and conditions for using our AI YouTube summarizer.',
-  alternates: { canonical: 'https://vidvisual.xyz/terms' },
+  alternates: { canonical: 'https://www.vidvisual.xyz/terms' },
   robots: { index: true, follow: true },
 };
 

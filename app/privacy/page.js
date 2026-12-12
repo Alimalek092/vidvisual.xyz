@@ -5,7 +5,7 @@ import LaunchBadges from '@/components/LaunchBadges';
 export const metadata = {
   title: 'Privacy Policy · vidvisual',
   description: 'Privacy Policy for vidvisual — how we collect, use, and protect your personal data.',
-  alternates: { canonical: 'https://vidvisual.xyz/privacy' },
+  alternates: { canonical: 'https://www.vidvisual.xyz/privacy' },
   robots: { index: true, follow: true },
 };
 

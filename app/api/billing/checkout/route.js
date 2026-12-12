@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getUser } from '@/lib/supabaseAdmin';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://vidvisual.xyz';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vidvisual.xyz';
 
 const POLAR_URL_MAP = {
   starter: 'POLAR_CHECKOUT_STARTER',

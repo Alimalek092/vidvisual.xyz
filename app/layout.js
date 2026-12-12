@@ -9,7 +9,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-const SITE_URL = 'https://vidvisual.xyz';
+const SITE_URL = 'https://www.vidvisual.xyz';
 
 export const viewport = {
   width: 'device-width',
@@ -32,7 +32,7 @@ export const metadata = {
   publisher: 'vidvisual',
   category: 'Education & Productivity Tools',
   alternates: {
-    canonical: 'https://vidvisual.xyz',
+    canonical: 'https://www.vidvisual.xyz',
   },
   other: {
     'ranky-verification': 'acb235b135a478046e1aca8ba46dc377',
@@ -50,13 +50,13 @@ export const metadata = {
     title: 'vidvisual — Turn Long YouTube Videos into Beautiful Whiteboard Summaries in 20 Seconds',
     description:
       'Turn long, boring YouTube videos, podcasts, and lectures into scannable whiteboard visuals, concept cards, and mind maps in under 20 seconds. Save 90% of watch time.',
-    url: 'https://vidvisual.xyz',
+    url: 'https://www.vidvisual.xyz',
     siteName: 'vidvisual',
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: 'https://vidvisual.xyz/og-image.jpg?v=3',
+        url: 'https://www.vidvisual.xyz/og-image.jpg?v=3',
         width: 1200,
         height: 630,
         alt: 'vidvisual — Turn YouTube Videos into Whiteboard Mind Maps',
@@ -71,7 +71,7 @@ export const metadata = {
     title: 'vidvisual — Turn Long YouTube Videos into Beautiful Whiteboard Summaries in 20 Seconds',
     description:
       'Turn long, boring YouTube videos, podcasts, and lectures into scannable whiteboard visuals, concept cards, and mind maps in under 20 seconds. Save 90% of watch time.',
-    images: ['https://vidvisual.xyz/twitter-image.jpg?v=3'],
+    images: ['https://www.vidvisual.xyz/twitter-image.jpg?v=3'],
   },
   robots: {
     index: true,
@@ -92,8 +92,8 @@ const orgJsonLd = {
   '@type': 'Organization',
   name: 'vidvisual',
   alternateName: ['vidvisual.xyz', 'vidvisual AI'],
-  url: 'https://vidvisual.xyz',
-  logo: 'https://vidvisual.xyz/logo.png',
+  url: 'https://www.vidvisual.xyz',
+  logo: 'https://www.vidvisual.xyz/logo.png',
   sameAs: [
     'https://x.com/vidvisual',
     'https://x.com/Ali_Mlk092',
@@ -108,10 +108,10 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   name: 'vidvisual',
   alternateName: ['vidvisual.xyz', 'vidvisual AI'],
-  url: 'https://vidvisual.xyz',
+  url: 'https://www.vidvisual.xyz',
   potentialAction: {
     '@type': 'SearchAction',
-    target: 'https://vidvisual.xyz/?url={search_term_string}',
+    target: 'https://www.vidvisual.xyz/?url={search_term_string}',
     'query-input': 'required name=search_term_string',
   },
 };
@@ -134,8 +134,8 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/icon.png?v=2" type="image/png" sizes="512x512" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-        <meta property="og:image" content="https://vidvisual.xyz/og-image.jpg?v=3" />
-        <meta property="og:image:secure_url" content="https://vidvisual.xyz/og-image.jpg?v=3" />
+        <meta property="og:image" content="https://www.vidvisual.xyz/og-image.jpg?v=3" />
+        <meta property="og:image:secure_url" content="https://www.vidvisual.xyz/og-image.jpg?v=3" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -145,8 +145,8 @@ export default function RootLayout({ children }) {
         <meta name="twitter:creator" content="@Ali_Mlk092" />
         <meta name="twitter:title" content="vidvisual — Turn Long YouTube Videos into Beautiful Whiteboard Summaries in 20 Seconds" />
         <meta name="twitter:description" content="Turn long, boring YouTube videos, podcasts, and lectures into scannable whiteboard visuals, concept cards, and mind maps in under 20 seconds." />
-        <meta name="twitter:image" content="https://vidvisual.xyz/twitter-image.jpg?v=3" />
-        <meta name="twitter:image:src" content="https://vidvisual.xyz/twitter-image.jpg?v=3" />
+        <meta name="twitter:image" content="https://www.vidvisual.xyz/twitter-image.jpg?v=3" />
+        <meta name="twitter:image:src" content="https://www.vidvisual.xyz/twitter-image.jpg?v=3" />
         <meta name="twitter:image:alt" content="vidvisual — AI YouTube Video Summarizer &amp; Mind Maps" />
         <script
           type="application/ld+json"

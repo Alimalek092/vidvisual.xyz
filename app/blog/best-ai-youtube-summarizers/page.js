@@ -2,7 +2,7 @@ import Link from 'next/link';
 import HomeHeroGenerator from '@/components/HomeHeroGenerator';
 import LaunchBadges from '@/components/LaunchBadges';
 
-const SITE_URL = 'https://vidvisual.xyz';
+const SITE_URL = 'https://www.vidvisual.xyz';
 
 export const metadata = {
   title: 'The Best AI YouTube Video Summarizers in 2026: Why Spatial Notes Beat Text',
