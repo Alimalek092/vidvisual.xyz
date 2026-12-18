@@ -132,11 +132,11 @@ export default function Home() {
         <MorphingBlob size={450} colors={['#2b59e0', '#7a5af8', '#23996b']} opacity={0.16} blur={65} style={{ top: '-10%', left: '15%' }} />
         <div className="hero-copy">
           <div className="hero-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '999px', background: 'rgba(43, 89, 224, 0.1)', color: 'var(--blue)', fontWeight: 700, fontSize: '0.85rem', marginBottom: '14px', border: '1.5px solid var(--blue)', flexWrap: 'wrap' }}>
-            <span><span className="status-indicator-dot" />⚡ Under 20 Seconds</span>
+            <span><span className="status-indicator-dot" />❄️ Under 20 Seconds</span>
             <span>·</span>
             <span>🌐 16+ Languages</span>
             <span>·</span>
-            <span>100% Free Forever</span>
+            <span>🎄 Christmas Sale Up to 50% Off</span>
           </div>
           <h1 className="vv-hand">Turn Any YouTube Video into Visual Notes in Under 20s — in <TextHighlight color="var(--violet)" opacity={0.24} delay={0.4}>Any Language</TextHighlight></h1>
           <p style={{ fontSize: '1.12rem', maxWidth: '540px' }}>

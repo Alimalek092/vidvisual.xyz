@@ -1,20 +1,44 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { PLANS, PLAN_ORDER } from '@/lib/plans';
 
+function getChristmasCountdown() {
+  const now = new Date();
+  const year = now.getUTCFullYear();
+  let target = Date.UTC(year, 11, 26, 23, 59, 59); // Dec 26 23:59 UTC
+  if (now.getTime() > target) {
+    target = Date.UTC(year + 1, 0, 2, 23, 59, 59); // Jan 2 New Year extension
+  }
+  const diff = Math.max(0, target - now.getTime());
+  const d = Math.floor(diff / (24 * 60 * 60 * 1000));
+  const h = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+  const m = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+  return `${d}d ${h}h ${m}m`;
+}
+
 export default function Pricing({ current, onSelect, busy, href = '/register' }) {
   const [gateway, setGateway] = useState('polar'); // 'polar' | 'dodo'
+  const [countdown, setCountdown] = useState('');
+
+  useEffect(() => {
+    setCountdown(getChristmasCountdown());
+    const id = setInterval(() => setCountdown(getChristmasCountdown()), 60000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <>
-      {/* High-Converting Limited-Time Offer Urgency Banner */}
+      {/* High-Converting Limited-Time Christmas Sale FOMO Banner */}
       <div style={{ textAlign: 'center', marginBottom: '18px' }}>
-        <div className="pricing-urgency-banner">
-          <span className="pricing-urgency-flame">🔥</span>
+        <div className="pricing-urgency-banner xmas-sale-banner">
+          <span className="pricing-urgency-flame">🎄</span>
           <span>
-            <strong>LIMITED-TIME DISCOUNT:</strong> Slashed up to 50% for early learners! Lock in grandfathered pricing before it ends.
+            <strong>LIMITED-TIME CHRISTMAS SALE:</strong> Up to 50% OFF — Lock in holiday pricing for life before it melts away!
           </span>
+          {countdown ? (
+            <span className="xmas-countdown-pill">⏳ Ends in {countdown}</span>
+          ) : null}
         </div>
       </div>
 

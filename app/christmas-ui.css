@@ -1,0 +1,175 @@
+/* ============================================================================
+   VIDVISUAL CHRISTMAS & WINTER FROST THEME (Reversible Seasonal Overlay)
+   ----------------------------------------------------------------------------
+   To disable after Christmas: remove `import './christmas-ui.css'` and
+   `<ChristmasFX />` from `app/layout.js`.
+   ============================================================================ */
+
+/* 1. Top icicle fringe (fixed, non-blocking) */
+.xmas-top-icicles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 950;
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+.xmas-icicle-svg {
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+/* 2. Gentle ambient snowfall */
+.xmas-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 20%, rgba(186, 230, 253, 0.75) 100%);
+  box-shadow: 0 0 6px rgba(186, 230, 253, 0.65);
+  animation-name: xmasSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+html:not([data-theme='dark']) .xmas-flake {
+  background: radial-gradient(circle, #bae6fd 20%, rgba(125, 211, 252, 0.85) 100%);
+  box-shadow: 0 0 4px rgba(56, 189, 248, 0.35);
+}
+
+@keyframes xmasSnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 105vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow-layer {
+    display: none !important;
+  }
+}
+
+/* 3. Winter Frost Canvas (Dark & Light) */
+html[data-theme='dark'] body,
+body {
+  background-color: #030712 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(125, 211, 252, 0.10) 0px, transparent 58%),
+    radial-gradient(ellipse at 15% 25%, rgba(16, 185, 129, 0.06) 0px, transparent 50%),
+    radial-gradient(ellipse at 85% 75%, rgba(220, 38, 38, 0.05) 0px, transparent 50%) !important;
+}
+
+html:not([data-theme='dark']) body {
+  background-color: #f2f7fc !important;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(224, 242, 254, 0.85) 0px, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(220, 252, 231, 0.45) 0px, transparent 50%) !important;
+}
+
+/* 4. Frosted Ice Pill Navbar with subtle icicle rim */
+html[data-theme='dark'] .nav {
+  background: rgba(8, 15, 32, 0.78) !important;
+  border: 1px solid rgba(186, 230, 253, 0.22) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(224, 242, 254, 0.22) !important;
+}
+
+html:not([data-theme='dark']) .nav {
+  background: rgba(240, 249, 255, 0.78) !important;
+  border: 1px solid rgba(125, 211, 252, 0.45) !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* 5. Frosted Ice Borders & Subtle Top Frost Sheen on Cards */
+html[data-theme='dark'] .hero-generator-box,
+html[data-theme='dark'] .hero-generator-box.glass-hero-card,
+html[data-theme='dark'] .info-card,
+html[data-theme='dark'] .stat-pill,
+html[data-theme='dark'] .plan,
+html[data-theme='dark'] .answer-box,
+html[data-theme='dark'] .podcast-showcase,
+html[data-theme='dark'] .faq details,
+html[data-theme='dark'] .comparison-wrap,
+html[data-theme='dark'] .library li,
+html[data-theme='dark'] .final {
+  background: linear-gradient(180deg, rgba(14, 24, 46, 0.94) 0%, rgba(8, 13, 28, 0.98) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.20) !important;
+}
+
+html[data-theme='dark'] .plan-hot {
+  border-color: rgba(125, 211, 252, 0.48) !important;
+  background: linear-gradient(180deg, rgba(18, 34, 64, 0.96) 0%, rgba(9, 16, 36, 0.99) 100%) !important;
+}
+
+html:not([data-theme='dark']) .hero-generator-box,
+html:not([data-theme='dark']) .hero-generator-box.glass-hero-card,
+html:not([data-theme='dark']) .info-card,
+html:not([data-theme='dark']) .stat-pill,
+html:not([data-theme='dark']) .plan,
+html:not([data-theme='dark']) .faq details {
+  border-color: rgba(147, 197, 253, 0.42) !important;
+}
+
+/* 6. Christmas Sale FOMO Banner */
+.pricing-urgency-banner.xmas-sale-banner {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.14), rgba(16, 185, 129, 0.14)) !important;
+  border: 1.5px solid rgba(248, 113, 113, 0.55) !important;
+  border-radius: 999px !important;
+  padding: 9px 20px !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+  font-size: 0.9rem !important;
+  max-width: 96% !important;
+}
+
+html:not([data-theme='dark']) .pricing-urgency-banner.xmas-sale-banner {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(16, 185, 129, 0.09)) !important;
+  border: 1.5px solid rgba(220, 38, 38, 0.42) !important;
+  color: #0f172a !important;
+}
+
+.xmas-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* 7. Festive Christmas Badges on Plan Cards */
+.plan-tag {
+  background: linear-gradient(90deg, #dc2626, #b91c1c) !important;
+  color: #ffffff !important;
+}
+.plan-tag-value {
+  background: linear-gradient(90deg, #059669, #047857) !important;
+  color: #ffffff !important;
+}

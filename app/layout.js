@@ -4,8 +4,10 @@ import './motion-enhancements.css';
 import './premium-ui.css';
 import './wensity-ui.css';
 import './mailient-ui.css';
+import './christmas-ui.css';
 
 import ThemeToggle from '@/components/ThemeToggle';
+import ChristmasFX from '@/components/ChristmasFX';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -163,6 +165,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <ChristmasFX />
         <div className="top-bar">
           <ThemeToggle />
         </div>
