@@ -2384,3 +2384,30 @@ html:not([data-theme='dark']) .vv-copy-pill {
     white-space: nowrap !important;
   }
 }
+
+
+/* ── Z16. HERO 3-TAB FORMAT BAR — Clean single horizontal row on laptop & mobile ─ */
+.hero-seg-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100% !important;
+}
+
+.hero-seg-3 button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 10px 8px !important;
+  font-size: 0.85rem !important;
+  white-space: nowrap !important;
+  width: 100% !important;
+}
+
+@media (max-width: 420px) {
+  .hero-seg-3 button {
+    padding: 8px 4px !important;
+    font-size: 0.74rem !important;
+    gap: 3px !important;
+  }
+}

@@ -357,9 +357,9 @@ export default function HomeHeroGenerator() {
             </div>
           </div>
 
-          {/* Options Row: Format & Language */}
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
-            <div className="seg" role="radiogroup" aria-label="Summary Format" style={{ margin: 0, flex: 1, minWidth: '220px' }}>
+          {/* Options Row: Format (full-width 3-tab row) & Language */}
+          <div style={{ display: 'grid', gap: '10px' }}>
+            <div className="seg hero-seg-3" role="radiogroup" aria-label="Summary Format" style={{ margin: 0, width: '100%' }}>
               <button
                 type="button"
                 role="radio"
@@ -367,7 +367,6 @@ export default function HomeHeroGenerator() {
                 className={format === 'whiteboard' ? 'on' : ''}
                 onClick={() => setFormat('whiteboard')}
                 disabled={busy}
-                style={{ fontSize: '0.88rem' }}
               >
                 ✏️ Whiteboard
               </button>
@@ -378,7 +377,6 @@ export default function HomeHeroGenerator() {
                 className={format === 'infographic' ? 'on' : ''}
                 onClick={() => setFormat('infographic')}
                 disabled={busy}
-                style={{ fontSize: '0.88rem' }}
               >
                 📊 Infographic
               </button>
@@ -389,7 +387,6 @@ export default function HomeHeroGenerator() {
                 className={format === 'colorful' ? 'on' : ''}
                 onClick={() => setFormat('colorful')}
                 disabled={busy}
-                style={{ fontSize: '0.88rem' }}
               >
                 🌈 Colorful Text
               </button>
@@ -401,7 +398,7 @@ export default function HomeHeroGenerator() {
               onChange={(e) => setLanguage(e.target.value)}
               disabled={busy}
               aria-label="Summary Language"
-              style={{ padding: '9px 14px', borderRadius: '10px', border: '2px solid var(--ink)', background: 'var(--board)', color: 'var(--ink)', fontSize: '0.88rem', fontWeight: 600, minWidth: '160px', flex: 1 }}
+              style={{ padding: '10px 14px', borderRadius: '10px', border: '2px solid var(--ink)', background: 'var(--board)', color: 'var(--ink)', fontSize: '0.88rem', fontWeight: 600, width: '100%' }}
             >
               <option value="auto">🌐 Auto (Same as video)</option>
               <option value="English">🇺🇸 English</option>
