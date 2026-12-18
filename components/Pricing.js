@@ -34,7 +34,7 @@ export default function Pricing({ current, onSelect, busy, href = '/register' })
         <div className="pricing-urgency-banner xmas-sale-banner">
           <span className="pricing-urgency-flame">🎄</span>
           <span>
-            <strong>LIMITED-TIME CHRISTMAS SALE:</strong> Up to 50% OFF — Lock in holiday pricing for life before it melts away!
+            <strong>Merry Christmas!</strong> Limited-Time Christmas Sale: Up to 50% OFF — Lock in holiday pricing for life before it melts away!
           </span>
           {countdown ? (
             <span className="xmas-countdown-pill">⏳ Ends in {countdown}</span>

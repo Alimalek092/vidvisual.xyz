@@ -173,3 +173,50 @@ html:not([data-theme='dark']) .pricing-urgency-banner.xmas-sale-banner {
   background: linear-gradient(90deg, #059669, #047857) !important;
   color: #ffffff !important;
 }
+
+
+/* 8. Extra Winter Frost & Icicle Polish (Nav rim, frosted card tops, holiday accents) */
+.nav::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: -9px;
+  height: 10px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath fill='%23bae6fd' fill-opacity='0.55' d='M0,0 L120,0 L120,1 Q114,1 112,8 Q110,1 102,1 Q95,1 92,6 Q89,1 80,1 Q72,1 69,9 Q66,1 56,1 Q48,1 45,6 Q42,1 32,1 Q24,1 21,8 Q18,1 10,1 Q4,1 0,3 Z'/%3E%3C/svg%3E");
+  background-size: 120px 10px;
+  background-repeat: repeat-x;
+  opacity: 0.85;
+}
+
+/* Frosted snow-cap top border on hero generator, pricing cards, and final CTA */
+html[data-theme='dark'] .hero-generator-box,
+html[data-theme='dark'] .plan,
+html[data-theme='dark'] .final {
+  border-top: 2px solid rgba(224, 242, 254, 0.38) !important;
+}
+
+html:not([data-theme='dark']) .hero-generator-box,
+html:not([data-theme='dark']) .plan,
+html:not([data-theme='dark']) .final {
+  border-top: 2px solid rgba(125, 211, 252, 0.72) !important;
+}
+
+/* Festive evergreen + crimson hover highlight on featured Pro card */
+html[data-theme='dark'] .plan-hot {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  border-top-color: rgba(224, 242, 254, 0.6) !important;
+}
+
+/* Crisp snow-frost shimmer on primary CTA in winter theme */
+html[data-theme='dark'] .hero-cta-glow {
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%) !important;
+  color: #0f172a !important;
+}
+
+/* Subtle holiday evergreen dot on brand / status */
+.status-indicator-dot {
+  background: #10b981 !important;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7) !important;
+}
