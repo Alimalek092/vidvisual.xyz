@@ -2205,3 +2205,34 @@ html[data-theme='dark'] .launch-badge img.vcl-badge-light {
 html[data-theme='dark'] .launch-badge img.vcl-badge-dark {
   display: block !important;
 }
+
+
+/* ── Z14. WATCH ON YOUTUBE PILL (.vv-source-link) — Clean harmonious colors (no blue-on-red) ─ */
+a.vv-source-link,
+.vv-source-link {
+  background: rgba(239, 68, 68, 0.12) !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+  color: #fca5a5 !important;
+}
+
+a.vv-source-link:hover,
+.vv-source-link:hover {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme='dark']) a.vv-source-link,
+html:not([data-theme='dark']) .vv-source-link {
+  background: rgba(220, 38, 38, 0.07) !important;
+  border: 1px solid rgba(220, 38, 38, 0.28) !important;
+  color: #dc2626 !important;
+}
+
+html:not([data-theme='dark']) a.vv-source-link:hover,
+html:not([data-theme='dark']) .vv-source-link:hover {
+  background: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+}
