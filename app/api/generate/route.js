@@ -40,8 +40,8 @@ export async function POST(request) {
   }
 
   const { url, format, language } = await request.json().catch(() => ({}));
-  if (!['whiteboard', 'infographic'].includes(format)) {
-    return NextResponse.json({ error: 'Choose Whiteboard or Infographic.' }, { status: 400 });
+  if (!['whiteboard', 'infographic', 'colorful'].includes(format)) {
+    return NextResponse.json({ error: 'Choose Whiteboard, Infographic, or Colorful Text.' }, { status: 400 });
   }
   const videoId = extractVideoId(url || '');
   if (!videoId) {
@@ -233,13 +233,16 @@ export async function POST(request) {
 
   data.videoUrl = cleanUrl;
   data.videoId = videoId;
+  data.displayFormat = format;
+
+  const dbFormat = format === 'colorful' ? 'whiteboard' : format;
 
   const insertPayload = {
     user_id: user.id,
     video_id: videoId.slice(0, 50),
     video_url: cleanUrl,
     title: cleanTitle,
-    format,
+    format: dbFormat,
     data,
   };
 
@@ -258,7 +261,7 @@ export async function POST(request) {
       video_id: videoId.slice(0, 50),
       video_url: cleanUrl,
       title: cleanTitle,
-      format,
+      format: dbFormat,
       data: {
         title: data.title || cleanTitle,
         level: data.level || 'Intermediate',
@@ -266,6 +269,8 @@ export async function POST(request) {
         concepts: (data.concepts || []).slice(0, 6),
         mindmap: data.mindmap || { center: 'Core Concepts', branches: [] },
         takeaways: (data.takeaways || []).slice(0, 5),
+        ...(Array.isArray(data.sections) ? { sections: data.sections.slice(0, 6) } : {}),
+        displayFormat: format,
         minutes: data.minutes,
         language: data.language,
       },

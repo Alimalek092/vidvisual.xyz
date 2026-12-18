@@ -136,8 +136,57 @@ function Hub({ concepts, title, colors, ink, dark }) {
   );
 }
 
+export function formatSummaryAsText(data) {
+  if (!data) return '';
+  const lines = [];
+  if (data.title) lines.push(`# ${data.title}`);
+  if (data.quote) lines.push(`\n> "${data.quote}"`);
+
+  const sections = Array.isArray(data.sections) && data.sections.length > 0
+    ? data.sections
+    : (data.concepts || []).map((c, idx) => ({
+        emoji: c.emoji || '✨',
+        title: c.title || `Key Concept ${idx + 1}`,
+        timestamp: c.timestamp || (c.timestamps?.[0]),
+        summary: c.text || '',
+        bullets: (data.mindmap?.branches?.[idx]?.children || []),
+      }));
+
+  if (sections.length > 0) {
+    lines.push('\n## Detailed Summary');
+    for (const s of sections) {
+      const ts = s.timestamp ? ` [${s.timestamp}]` : '';
+      lines.push(`\n### ${s.emoji || '✨'} ${s.title}${ts}`);
+      if (s.summary) lines.push(s.summary);
+      if (Array.isArray(s.bullets)) {
+        for (const b of s.bullets) lines.push(`- ${b}`);
+      }
+    }
+  }
+
+  if (Array.isArray(data.takeaways) && data.takeaways.length > 0) {
+    lines.push('\n## Key Takeaways');
+    for (const t of data.takeaways) lines.push(`• ${t}`);
+  }
+
+  const url = data.videoUrl || data.url;
+  if (url) lines.push(`\nSource: ${url}`);
+  lines.push('\nGenerated with vidvisual (https://www.vidvisual.xyz)');
+  return lines.join('\n');
+}
+
+const COLORFUL_PALETTE = [
+  { lightBg: '#fff1f2', darkBg: 'rgba(244, 63, 94, 0.13)', accent: '#e11d48', darkAccent: '#fda4af', badgeBg: '#ffe4e6', darkBadgeBg: 'rgba(244, 63, 94, 0.25)' },
+  { lightBg: '#ecfeff', darkBg: 'rgba(6, 182, 212, 0.13)', accent: '#0891b2', darkAccent: '#67e8f9', badgeBg: '#cffafe', darkBadgeBg: 'rgba(6, 182, 212, 0.25)' },
+  { lightBg: '#ecfdf5', darkBg: 'rgba(16, 185, 129, 0.13)', accent: '#059669', darkAccent: '#6ee7b7', badgeBg: '#d1fae5', darkBadgeBg: 'rgba(16, 185, 129, 0.25)' },
+  { lightBg: '#fffbeb', darkBg: 'rgba(245, 158, 11, 0.13)', accent: '#d97706', darkAccent: '#fcd34d', badgeBg: '#fef3c7', darkBadgeBg: 'rgba(245, 158, 11, 0.25)' },
+  { lightBg: '#f5f3ff', darkBg: 'rgba(139, 92, 246, 0.14)', accent: '#7c3aed', darkAccent: '#c4b5fd', badgeBg: '#ede9fe', darkBadgeBg: 'rgba(139, 92, 246, 0.28)' },
+  { lightBg: '#eff6ff', darkBg: 'rgba(59, 130, 246, 0.13)', accent: '#2563eb', darkAccent: '#93c5fd', badgeBg: '#dbeafe', darkBadgeBg: 'rgba(59, 130, 246, 0.25)' },
+];
+
 const Visual = forwardRef(function Visual({ data, format = 'whiteboard', theme = 'marker', watermark = false, videoUrl }, ref) {
   const [dark, setDark] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const syncTheme = () => setDark(document.documentElement.dataset.theme === 'dark');
@@ -155,40 +204,69 @@ const Visual = forwardRef(function Visual({ data, format = 'whiteboard', theme =
 
   // Resolved original source video link for traceable notes
   const finalVideoUrl = videoUrl || data?.videoUrl || data?.url || null;
+  const activeFormat = format || data?.displayFormat || 'whiteboard';
+
+  async function handleCopyText() {
+    try {
+      await navigator.clipboard.writeText(formatSummaryAsText({ ...data, videoUrl: finalVideoUrl }));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {}
+  }
+
+  const colorfulSections = Array.isArray(data.sections) && data.sections.length > 0
+    ? data.sections
+    : (data.concepts || []).map((c, idx) => ({
+        emoji: c.emoji || '✨',
+        title: c.title || `Key Concept ${idx + 1}`,
+        timestamp: c.timestamp || (c.timestamps?.[0]),
+        summary: c.text || '',
+        bullets: (data.mindmap?.branches?.[idx]?.children || []),
+      }));
 
   return (
-    <div ref={ref} className={`vv vv-${format}`} style={{ background: t.bg, color: t.ink }}>
+    <div ref={ref} className={`vv vv-${activeFormat}`} style={{ background: t.bg, color: t.ink }}>
       <header className="vv-head">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
           <h2 className="vv-hand vv-title" style={{ margin: 0, flex: '1 1 280px' }}>{data.title}</h2>
-          {finalVideoUrl ? (
-            <a
-              href={finalVideoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="vv-source-link"
-              title="Open original video on YouTube"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '4px 12px',
-                borderRadius: '999px',
-                background: 'rgba(239, 68, 68, 0.1)',
-                border: '1.5px solid #ef4444',
-                color: '#dc2626',
-                fontSize: '0.82rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                marginTop: '4px',
-                transition: 'all 0.15s ease',
-              }}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={handleCopyText}
+              className="vv-copy-pill"
+              title="Copy full text summary to clipboard"
             >
-              <span style={{ fontSize: '0.85rem' }}>▶</span>
-              <span>Watch on YouTube</span>
-              <span style={{ fontSize: '0.75rem' }}>↗</span>
-            </a>
-          ) : null}
+              <span>{copied ? '✅' : '📋'}</span>
+              <span>{copied ? 'Copied!' : 'Copy Summary'}</span>
+            </button>
+            {finalVideoUrl ? (
+              <a
+                href={finalVideoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vv-source-link"
+                title="Open original video on YouTube"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 12px',
+                  borderRadius: '999px',
+                  background: 'rgba(239, 68, 68, 0.1)',
+                  border: '1.5px solid #ef4444',
+                  color: '#dc2626',
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                <span style={{ fontSize: '0.85rem' }}>▶</span>
+                <span>Watch on YouTube</span>
+                <span style={{ fontSize: '0.75rem' }}>↗</span>
+              </a>
+            ) : null}
+          </div>
         </div>
 
         <div className="vv-meta" style={{ marginTop: '8px' }}>
@@ -198,7 +276,98 @@ const Visual = forwardRef(function Visual({ data, format = 'whiteboard', theme =
         <p className="vv-quote" style={{ borderColor: cols[1], color: quote }}>{data.quote}</p>
       </header>
 
-      {format === 'whiteboard' ? (
+      {activeFormat === 'colorful' ? (
+        <div className="vv-colorful-wrap">
+          <div className="vv-colorful-sections">
+            {colorfulSections.map((sec, i) => {
+              const cp = COLORFUL_PALETTE[i % COLORFUL_PALETTE.length];
+              const accent = dark ? cp.darkAccent : cp.accent;
+              const cardBg = dark ? cp.darkBg : cp.lightBg;
+              const badgeBg = dark ? cp.darkBadgeBg : cp.badgeBg;
+              const secTs = sec.timestamp ? parseTimeToSeconds(sec.timestamp) : null;
+              const secTsLink = sec.timestamp && finalVideoUrl ? `${finalVideoUrl.split('&t=')[0]}&t=${secTs}s` : null;
+              return (
+                <article
+                  key={i}
+                  className="vv-colorful-card"
+                  style={{
+                    background: cardBg,
+                    borderColor: accent,
+                  }}
+                >
+                  <div className="vv-colorful-card-head">
+                    <span className="vv-colorful-badge" style={{ background: badgeBg, color: accent }}>
+                      <span>{sec.emoji || '✨'}</span>
+                      <span>Part {i + 1}</span>
+                    </span>
+                    {secTsLink ? (
+                      <a
+                        href={secTsLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="vv-timestamp-chip"
+                        title={`Jump to ${sec.timestamp} in YouTube video`}
+                      >
+                        ⏱️ {sec.timestamp} ↗
+                      </a>
+                    ) : sec.timestamp ? (
+                      <span className="vv-timestamp-chip">⏱️ {sec.timestamp}</span>
+                    ) : null}
+                  </div>
+                  <h3 className="vv-colorful-heading" style={{ color: accent }}>{sec.title}</h3>
+                  {sec.summary ? (
+                    <p className="vv-colorful-body" style={{ color: dark ? '#f1f5f9' : '#1e293b' }}>
+                      {sec.summary}
+                    </p>
+                  ) : null}
+                  {Array.isArray(sec.bullets) && sec.bullets.length > 0 ? (
+                    <ul className="vv-colorful-bullets">
+                      {sec.bullets.map((b, bi) => {
+                        const bColor = dark
+                          ? COLORFUL_PALETTE[(i + bi + 1) % COLORFUL_PALETTE.length].darkAccent
+                          : COLORFUL_PALETTE[(i + bi + 1) % COLORFUL_PALETTE.length].accent;
+                        return (
+                          <li key={bi} style={{ color: dark ? '#e2e8f0' : '#0f172a' }}>
+                            <span className="vv-colorful-dot" style={{ background: bColor }} />
+                            <span>{b}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
+                </article>
+              );
+            })}
+          </div>
+
+          {Array.isArray(data.takeaways) && data.takeaways.length > 0 ? (
+            <div
+              className="vv-colorful-takeaways"
+              style={{
+                background: dark ? 'rgba(16, 185, 129, 0.10)' : '#f0fdf4',
+                borderColor: dark ? '#34d399' : '#10b981',
+              }}
+            >
+              <h3 className="vv-colorful-heading" style={{ color: dark ? '#6ee7b7' : '#047857', marginBottom: '10px' }}>
+                ✨ Key Takeaways at a Glance
+              </h3>
+              <ul className="vv-colorful-bullets">
+                {data.takeaways.map((x, idx) => {
+                  const tc = dark
+                    ? COLORFUL_PALETTE[idx % COLORFUL_PALETTE.length].darkAccent
+                    : COLORFUL_PALETTE[idx % COLORFUL_PALETTE.length].accent;
+                  return (
+                    <li key={idx} style={{ color: dark ? '#f1f5f9' : '#0f172a' }}>
+                      <span className="vv-colorful-dot" style={{ background: tc }} />
+                      <span>{x}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      ) : activeFormat === 'whiteboard' ? (
         <>
           <div className="vv-cards">
             {(data.concepts || []).slice(0, 6).map((c, i) => {

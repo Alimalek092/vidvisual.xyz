@@ -10,6 +10,7 @@ export default function WensityInteractivePlayground() {
   const formats = [
     { id: 'whiteboard', label: '✏️ Whiteboard Cards', tag: 'Dual-Coding', desc: 'Spatial cards arranged by semantic hierarchy' },
     { id: 'infographic', label: '📊 Infographic Sheet', tag: 'High-Yield', desc: 'One-page visual summary with core quotes' },
+    { id: 'colorful', label: '🌈 Colorful Text', tag: 'Playful & Long', desc: 'Full long-form summary in playful fonts & bright colors with 1-click copy' },
   ];
 
   const themes = [

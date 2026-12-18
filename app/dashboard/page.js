@@ -167,7 +167,7 @@ export default function Dashboard() {
             value={url} onChange={(e) => setUrl(e.target.value)} aria-label="YouTube link"
           />
           <div className="seg" role="radiogroup" aria-label="Format">
-            {[['whiteboard', 'Whiteboard'], ['infographic', 'Infographic']].map(([v, l]) => (
+            {[['whiteboard', '✏️ Whiteboard'], ['infographic', '📊 Infographic'], ['colorful', '🌈 Colorful Text']].map(([v, l]) => (
               <button type="button" key={v} role="radio" aria-checked={format === v}
                 className={format === v ? 'on' : ''} onClick={() => setFormat(v)}>{l}</button>
             ))}

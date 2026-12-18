@@ -2236,3 +2236,151 @@ html:not([data-theme='dark']) .vv-source-link:hover {
   border-color: #dc2626 !important;
   color: #ffffff !important;
 }
+
+
+/* ── Z15. COLORFUL TEXT SUMMARY FORMAT & COPY BUTTON (All Devices, Light & Dark) ─ */
+.vv-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+  font-family: 'Nunito', 'Figtree', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.vv-copy-pill:hover {
+  background: rgba(59, 130, 246, 0.22);
+  transform: translateY(-1px);
+}
+
+html:not([data-theme='dark']) .vv-copy-pill {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.30);
+  color: #2563eb;
+}
+
+.vv-colorful-wrap {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.vv-colorful-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vv-colorful-card {
+  border-radius: 16px;
+  border: 1.5px solid;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vv-colorful-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vv-colorful-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.vv-colorful-heading {
+  font-family: 'Fredoka', 'Caveat Brush', sans-serif !important;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.vv-colorful-body {
+  font-family: 'Nunito', 'Figtree', sans-serif !important;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.vv-colorful-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: grid;
+  gap: 7px;
+  font-family: 'Nunito', 'Figtree', sans-serif !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.48;
+}
+
+.vv-colorful-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.vv-colorful-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.vv-colorful-takeaways {
+  border-radius: 16px;
+  border: 1.5px solid;
+  padding: 16px 18px;
+}
+
+/* Responsive 3-tab .seg switcher on mobile/tablet */
+.seg {
+  flex-wrap: wrap !important;
+}
+
+@media (max-width: 768px) {
+  .vv-colorful-sections {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .vv-colorful-card {
+    padding: 14px !important;
+  }
+  .vv-colorful-heading {
+    font-size: 1.08rem !important;
+  }
+  .vv-colorful-body {
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .seg button {
+    flex: 1 1 auto !important;
+    padding: 8px 8px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+  }
+}

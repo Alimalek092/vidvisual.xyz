@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { supabase, authFetch } from '@/lib/supabaseClient';
 import { getPlan } from '@/lib/plans';
-import Visual, { THEMES } from '@/components/Visual';
+import Visual, { THEMES, formatSummaryAsText } from '@/components/Visual';
 import { GOLDEN_SAMPLES } from '@/lib/sample';
 import SupportModal from '@/components/SupportModal';
 import UpgradeModal from '@/components/UpgradeModal';
@@ -21,6 +21,8 @@ export default function SummaryPage({ params }) {
   const ref = useRef(null);
   const [state, setState] = useState({ loading: true });
   const [theme, setTheme] = useState('marker');
+  const [viewFormat, setViewFormat] = useState(null);
+  const [copiedSummary, setCopiedSummary] = useState(false);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [showSupport, setShowSupport] = useState(false);
@@ -42,7 +44,10 @@ export default function SummaryPage({ params }) {
             typeof window !== 'undefined'
               ? new URLSearchParams(window.location.search).get('format')
               : null;
-          const activeFormat = urlFormat === 'infographic' ? 'infographic' : 'whiteboard';
+          const activeFormat =
+            urlFormat === 'infographic' || urlFormat === 'colorful'
+              ? urlFormat
+              : 'whiteboard';
           return setState({
             summary: {
               id: params.id,
@@ -292,6 +297,43 @@ export default function SummaryPage({ params }) {
           ) : null}
         </div>
         <div className="toolbar">
+          <div className="seg" role="radiogroup" aria-label="Switch Summary Format" style={{ margin: 0 }}>
+            {[
+              ['whiteboard', '✏️ Whiteboard'],
+              ['infographic', '📊 Infographic'],
+              ['colorful', '🌈 Colorful Text'],
+            ].map(([val, lbl]) => {
+              const curr = viewFormat || summary.data?.displayFormat || summary.format;
+              return (
+                <button
+                  key={val}
+                  type="button"
+                  role="radio"
+                  aria-checked={curr === val}
+                  className={curr === val ? 'on' : ''}
+                  onClick={() => setViewFormat(val)}
+                  style={{ fontSize: '0.82rem', padding: '7px 12px' }}
+                >
+                  {lbl}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            className="btn"
+            type="button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(
+                  formatSummaryAsText({ ...summary.data, videoUrl: summary.video_url || summary.data?.videoUrl })
+                );
+                setCopiedSummary(true);
+                setTimeout(() => setCopiedSummary(false), 2200);
+              } catch {}
+            }}
+          >
+            {copiedSummary ? '✅ Copied!' : '📋 Copy Text'}
+          </button>
           <button className="btn" disabled={!!busy} onClick={() => exportAs('jpg')}>
             {busy === 'jpg' ? 'Preparing…' : 'Download JPG'}
           </button>
@@ -349,7 +391,14 @@ export default function SummaryPage({ params }) {
           </div>
         ) : null}
         <div className="stage">
-          <Visual ref={ref} data={summary.data} format={summary.format} theme={theme} watermark={plan.watermark} videoUrl={summary.video_url || summary.data?.videoUrl} />
+          <Visual
+            ref={ref}
+            data={summary.data}
+            format={viewFormat || summary.data?.displayFormat || summary.format}
+            theme={theme}
+            watermark={plan.watermark}
+            videoUrl={summary.video_url || summary.data?.videoUrl}
+          />
         </div>
       </main>
     </>

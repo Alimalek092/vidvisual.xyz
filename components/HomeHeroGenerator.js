@@ -382,6 +382,17 @@ export default function HomeHeroGenerator() {
               >
                 📊 Infographic
               </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={format === 'colorful'}
+                className={format === 'colorful' ? 'on' : ''}
+                onClick={() => setFormat('colorful')}
+                disabled={busy}
+                style={{ fontSize: '0.88rem' }}
+              >
+                🌈 Colorful Text
+              </button>
             </div>
 
             <select
