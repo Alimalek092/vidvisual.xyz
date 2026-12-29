@@ -1,20 +1,46 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { PLANS, PLAN_ORDER } from '@/lib/plans';
 
+function getJuly1stCountdown() {
+  const now = new Date();
+  const year = now.getUTCFullYear();
+  let target = Date.UTC(year, 6, 1, 23, 59, 59); // July 1st (month 6 = July)
+  if (now.getTime() > target) {
+    target = Date.UTC(year + 1, 6, 1, 23, 59, 59);
+  }
+  const diff = Math.max(0, target - now.getTime());
+  const d = Math.floor(diff / (24 * 60 * 60 * 1000));
+  const h = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+  const m = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+  const s = Math.floor((diff % (60 * 1000)) / 1000);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+}
+
 export default function Pricing({ current, onSelect, busy, href = '/register' }) {
   const [gateway, setGateway] = useState('polar'); // 'polar' | 'dodo'
+  const [countdown, setCountdown] = useState('');
+
+  useEffect(() => {
+    setCountdown(getJuly1stCountdown());
+    const id = setInterval(() => setCountdown(getJuly1stCountdown()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <>
-      {/* High-Converting Limited-Time Offer Urgency Banner */}
+      {/* High-Converting 2027 New Year Sale FOMO Banner with Live July 1st Second-by-Second Timer */}
       <div style={{ textAlign: 'center', marginBottom: '18px' }}>
-        <div className="pricing-urgency-banner">
-          <span className="pricing-urgency-flame">🔥</span>
+        <div className="pricing-urgency-banner ny-sale-banner">
+          <span className="pricing-urgency-flame">🥂</span>
           <span>
-            <strong>LIMITED-TIME DISCOUNT:</strong> Slashed up to 50% for early learners! Lock in early-bird pricing before it ends.
+            <strong>HAPPY NEW YEAR 2027 SALE:</strong> Up to 50% OFF — Lock in your 2027 price forever before this offer ends on <strong>July 1st</strong>!
           </span>
+          {countdown ? (
+            <span className="ny-countdown-pill">⏳ Ends July 1st · {countdown}</span>
+          ) : null}
         </div>
       </div>
 

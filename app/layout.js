@@ -4,8 +4,11 @@ import './motion-enhancements.css';
 import './premium-ui.css';
 import './wensity-ui.css';
 import './mailient-ui.css';
+// [SAFETY SWITCH: 2027 New Year Update]
+import './new-year-ui.css';
 
 import ThemeToggle from '@/components/ThemeToggle';
+import NewYearFX from '@/components/NewYearFX';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -163,6 +166,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <NewYearFX />
         <div className="top-bar">
           <ThemeToggle />
         </div>

@@ -1,0 +1,184 @@
+/* ============================================================================
+   VIDVISUAL 2027 NEW YEAR THEME (Reversible Seasonal Overlay)
+   ----------------------------------------------------------------------------
+   Safety switch tag: `2027-new-year-update`
+   To disable: remove `import './new-year-ui.css'` and `<NewYearFX />` from `app/layout.js`.
+   ============================================================================ */
+
+/* 1. Top Champagne-Gold Celebration Rim */
+.ny-top-garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f59e0b, #fde68a, #6366f1, #fbbf24, #f59e0b);
+  background-size: 200% 100%;
+  animation: nyGarlandShift 8s linear infinite;
+  pointer-events: none;
+  z-index: 950;
+}
+
+@keyframes nyGarlandShift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* 2. Gentle Rising Champagne Sparkles */
+.ny-sparkle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.ny-sparkle {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  animation-name: nySparkleRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes nySparkleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(12px, -105vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-sparkle-layer {
+    display: none !important;
+  }
+  .ny-top-garland {
+    animation: none !important;
+  }
+}
+
+/* 3. Midnight Gold & Champagne Gala Canvas */
+html[data-theme='dark'] body,
+body {
+  background-color: #05060f !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.11) 0px, transparent 58%),
+    radial-gradient(ellipse at 15% 25%, rgba(99, 102, 241, 0.08) 0px, transparent 52%),
+    radial-gradient(ellipse at 85% 75%, rgba(245, 158, 11, 0.06) 0px, transparent 50%) !important;
+}
+
+html:not([data-theme='dark']) body {
+  background-color: #fdfbf7 !important;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(254, 243, 199, 0.70) 0px, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(224, 231, 255, 0.50) 0px, transparent 50%) !important;
+}
+
+/* 4. Champagne-Bordered Pill Navbar */
+html[data-theme='dark'] .nav {
+  background: rgba(10, 11, 24, 0.80) !important;
+  border: 1px solid rgba(251, 191, 36, 0.25) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(254, 243, 199, 0.18) !important;
+}
+
+html:not([data-theme='dark']) .nav {
+  background: rgba(255, 252, 245, 0.84) !important;
+  border: 1px solid rgba(217, 119, 6, 0.28) !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* 5. Gala Gold Hairline Accents on Cards */
+html[data-theme='dark'] .hero-generator-box,
+html[data-theme='dark'] .hero-generator-box.glass-hero-card,
+html[data-theme='dark'] .info-card,
+html[data-theme='dark'] .stat-pill,
+html[data-theme='dark'] .plan,
+html[data-theme='dark'] .answer-box,
+html[data-theme='dark'] .podcast-showcase,
+html[data-theme='dark'] .faq details,
+html[data-theme='dark'] .comparison-wrap,
+html[data-theme='dark'] .library li,
+html[data-theme='dark'] .final {
+  background: linear-gradient(180deg, rgba(16, 18, 38, 0.94) 0%, rgba(9, 10, 22, 0.98) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.20) !important;
+  border-top: 2px solid rgba(253, 230, 138, 0.35) !important;
+}
+
+html[data-theme='dark'] .plan-hot {
+  border-color: rgba(251, 191, 36, 0.55) !important;
+  border-top-color: rgba(254, 243, 199, 0.72) !important;
+  background: linear-gradient(180deg, rgba(28, 25, 48, 0.96) 0%, rgba(12, 12, 28, 0.99) 100%) !important;
+}
+
+html:not([data-theme='dark']) .hero-generator-box,
+html:not([data-theme='dark']) .hero-generator-box.glass-hero-card,
+html:not([data-theme='dark']) .plan,
+html:not([data-theme='dark']) .final {
+  border-color: rgba(217, 119, 6, 0.26) !important;
+  border-top: 2px solid rgba(245, 158, 11, 0.55) !important;
+}
+
+/* 6. 2027 New Year Sale FOMO Banner + Live July 1st Timer */
+.pricing-urgency-banner.ny-sale-banner {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(99, 102, 241, 0.16)) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.58) !important;
+  border-radius: 999px !important;
+  padding: 10px 20px !important;
+  color: #fef3c7 !important;
+  box-shadow: none !important;
+  font-size: 0.9rem !important;
+  max-width: 96% !important;
+}
+
+html:not([data-theme='dark']) .pricing-urgency-banner.ny-sale-banner {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.85), rgba(224, 231, 255, 0.65)) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.50) !important;
+  color: #1e1b4b !important;
+}
+
+.ny-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d97706, #b45309);
+  color: #ffffff !important;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* 7. Festive 2027 New Year Badges on Plan Cards */
+.plan-tag {
+  background: linear-gradient(90deg, #d97706, #b45309) !important;
+  color: #ffffff !important;
+}
+.plan-tag-value {
+  background: linear-gradient(90deg, #4f46e5, #4338ca) !important;
+  color: #ffffff !important;
+}
+
+/* Champagne-gold primary CTA accent in dark mode */
+html[data-theme='dark'] .hero-cta-glow {
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important;
+  color: #0f172a !important;
+}
