@@ -136,7 +136,7 @@ export default function Home() {
             <span>·</span>
             <span>⚡ Under 20 Seconds</span>
             <span>·</span>
-            <span>🎆 Up to 50% Off Until July 1st</span>
+            <span>🎆 Up to 50% Off Until January 1st</span>
           </div>
           <h1 className="vv-hand">Turn Any YouTube Video into Visual Notes in Under 20s — in <TextHighlight color="var(--violet)" opacity={0.24} delay={0.4}>Any Language</TextHighlight></h1>
           <p style={{ fontSize: '1.12rem', maxWidth: '540px' }}>
