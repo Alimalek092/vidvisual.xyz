@@ -1001,3 +1001,115 @@ html[data-theme='dark'] .seg button.on {
     font-size: 1.25rem !important;
   }
 }
+
+
+/* ─── 12. Ultra-Precise Skimbly Match (No H1 Highlighter, Uniform Plan Plates, Section Rhythm) ─ */
+
+/* Remove marker highlighter band behind H1 text — pure clean Cal Sans / metallic H1 like Skimbly */
+.wensity-highlight-band {
+  display: none !important;
+}
+
+/* Clean Skimbly section spacing & centered section headers */
+.section {
+  max-width: 1240px !important;
+  padding: clamp(48px, 6.5vw, 88px) clamp(16px, 4vw, 32px) !important;
+}
+
+.section > h2 {
+  text-align: center !important;
+  font-size: clamp(2rem, 4.2vw, 3.15rem) !important;
+  line-height: 1.06 !important;
+  margin: 0 auto 12px !important;
+}
+
+.section > .section-lead {
+  text-align: center !important;
+  margin: 0 auto 32px !important;
+  max-width: 56ch !important;
+  font-size: clamp(0.95rem, 1.4vw, 1.06rem) !important;
+  color: #52525b !important;
+}
+
+html[data-theme='dark'] .section > .section-lead {
+  color: #a1a1aa !important;
+}
+
+/* Keep split FAQ left-aligned on desktop */
+.skimbly-faq-split > .skimbly-faq-left h2,
+.skimbly-faq-split > .skimbly-faq-left .section-lead {
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+
+@media (max-width: 860px) {
+  .skimbly-faq-split > .skimbly-faq-left h2,
+  .skimbly-faq-split > .skimbly-faq-left .section-lead {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Clean framed Visual inside Skimbly's blue .demo-stage */
+.skimbly-demo-stage .vv {
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Uniform Skimbly .plan plates (override inline amber/green borders so .plan-hot pops like Skimbly Growth) */
+.plan.plan-starter,
+.plan.plan-value,
+.plan:not(.plan-hot) {
+  background: #f4f4f5 !important;
+  border: 1px solid rgba(10, 10, 10, 0.08) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html[data-theme='dark'] .plan.plan-starter,
+html[data-theme='dark'] .plan.plan-value,
+html[data-theme='dark'] .plan:not(.plan-hot) {
+  background: #111113 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 0 0 4px #080809 !important;
+}
+
+.plan:not(.plan-hot) .plan-current-amount,
+.plan:not(.plan-hot) .plan-now-prefix {
+  color: #0a0a0a !important;
+}
+
+html[data-theme='dark'] .plan:not(.plan-hot) .plan-current-amount,
+html[data-theme='dark'] .plan:not(.plan-hot) .plan-now-prefix {
+  color: #f5f5f6 !important;
+}
+
+.plan-hot .plan-current-amount,
+.plan-hot .plan-now-prefix,
+.plan-hot .plan-unit-sub {
+  color: #ffffff !important;
+}
+
+/* Clean Skimbly navbar CTA sizing */
+.nav .btn-primary {
+  height: 34px !important;
+  padding: 0 16px !important;
+  font-size: 0.78rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* Clean Skimbly footer alignment */
+.site-foot {
+  max-width: 100% !important;
+  padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 48px) 16px !important;
+}
+
+.footer-pillars {
+  border-top: 1px solid rgba(10, 10, 10, 0.08) !important;
+  border-bottom: 0 !important;
+}
+html[data-theme='dark'] .footer-pillars {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
