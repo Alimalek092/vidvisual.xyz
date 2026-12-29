@@ -131,8 +131,8 @@ export default function Home() {
       <header className="hero skimbly-hero">
         <div className="hero-copy skimbly-hero-copy">
           <div className="hero-pill skimbly-hero-pill">
-            <span className="hero-pill-tag">Tip</span>
-            <span>⚡ Under 20 Seconds · 🌐 16+ Languages · 3 Free/Week</span>
+            <span className="hero-pill-tag">2027</span>
+            <span>🥂 Happy New Year 2027 · ⚡ Under 20s · 🎆 Up to 50% Off Until Jan 1st</span>
           </div>
           <h1 className="vv-hand">Turn Any YouTube Video into Visual Notes in Under 20s — in <TextHighlight color="var(--violet)" opacity={0.24} delay={0.4}>Any Language</TextHighlight></h1>
           <p className="skimbly-hero-sub">

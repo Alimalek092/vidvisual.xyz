@@ -1,0 +1,89 @@
+/* ============================================================================
+   2027 NEW YEAR OVERLAY FOR SKIMBLY UI (Preserves Skimbly Surfaces & Layout)
+   ============================================================================ */
+
+.ny-top-garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f59e0b, #fde68a, #155dfc, #fbbf24, #f59e0b);
+  background-size: 200% 100%;
+  animation: nyGarlandShift 8s linear infinite;
+  pointer-events: none;
+  z-index: 950;
+}
+
+@keyframes nyGarlandShift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.ny-sparkle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.ny-sparkle {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  animation-name: nySparkleRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes nySparkleRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.45; }
+  100% { transform: translate3d(12px, -105vh, 0) scale(1.1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-sparkle-layer { display: none !important; }
+  .ny-top-garland { animation: none !important; }
+}
+
+/* Skimbly-styled 2027 New Year Sale FOMO Banner */
+.pricing-urgency-banner.ny-sale-banner {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(217, 119, 6, 0.35) !important;
+  border-radius: 9999px !important;
+  padding: 8px 18px !important;
+  color: #0a0a0a !important;
+  box-shadow: 0 0 0 4px #f4f4f5, 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  font-size: 0.88rem !important;
+  max-width: 96% !important;
+}
+
+html[data-theme='dark'] .pricing-urgency-banner.ny-sale-banner {
+  background: #111113 !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
+  color: #f5f5f6 !important;
+  box-shadow: 0 0 0 4px #080809 !important;
+}
+
+.ny-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #d97706, #b45309);
+  color: #ffffff !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
