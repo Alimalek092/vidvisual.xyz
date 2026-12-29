@@ -128,23 +128,21 @@ export default function Home() {
         </div>
       </nav>
 
-      <header className="hero">
-        <MorphingBlob size={450} colors={['#2b59e0', '#7a5af8', '#23996b']} opacity={0.16} blur={65} style={{ top: '-10%', left: '15%' }} />
-        <div className="hero-copy">
-          <div className="hero-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '999px', background: 'rgba(43, 89, 224, 0.1)', color: 'var(--blue)', fontWeight: 700, fontSize: '0.85rem', marginBottom: '14px', border: '1.5px solid var(--blue)', flexWrap: 'wrap' }}>
-            <span><span className="status-indicator-dot" />🥂 Happy New Year 2027</span>
-            <span>·</span>
-            <span>⚡ Under 20 Seconds</span>
-            <span>·</span>
-            <span>🎆 Up to 50% Off Until January 1st</span>
+      <header className="hero skimbly-hero">
+        <div className="hero-copy skimbly-hero-copy">
+          <div className="hero-pill skimbly-hero-pill">
+            <span className="hero-pill-tag">Tip</span>
+            <span>⚡ Under 20 Seconds · 🌐 16+ Languages · 3 Free/Week</span>
           </div>
           <h1 className="vv-hand">Turn Any YouTube Video into Visual Notes in Under 20s — in <TextHighlight color="var(--violet)" opacity={0.24} delay={0.4}>Any Language</TextHighlight></h1>
-          <p style={{ fontSize: '1.12rem', maxWidth: '540px' }}>
-            Paste any YouTube link. Get visual whiteboard cards &amp; mind maps in 20s — no login needed.
+          <p className="skimbly-hero-sub">
+            Paste any YouTube link. Get visual whiteboard cards, mind maps &amp; colorful text summaries in 20s — no login needed.
           </p>
-          <HomeHeroGenerator />
+          <div className="skimbly-hero-gen-wrap">
+            <HomeHeroGenerator />
+          </div>
         </div>
-        <div className="hero-demo">
+        <div className="hero-demo skimbly-demo-stage">
           <Visual data={SAMPLE} format="whiteboard" />
           <Link href="/summary/LG53Vxum0as" className="hero-demo-instant-bar">
             <span>⚡ Real sample: Huberman Lab (Focus &amp; Brain)</span>
@@ -222,21 +220,31 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" className="section faq">
-        <h2 className="vv-hand">Questions</h2>
-        {FAQ.slice(0, 6).map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
+      <section id="faq" className="section faq skimbly-faq-split">
+        <div className="skimbly-faq-left">
+          <h2 className="vv-hand">Questions, answered.</h2>
+          <p className="section-lead">Everything you need to know about turning long YouTube videos into visual study notes.</p>
+        </div>
+        <div className="skimbly-faq-right">
+          {FAQ.slice(0, 6).map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
       </section>
-      <section className="section final">
-        <MorphingBlob size={480} colors={['#7a5af8', '#2b59e0', '#23996b']} opacity={0.2} blur={75} />
+      <section className="section final skimbly-closing-cta">
         <h2 className="vv-hand">Stop forgetting what you watch.</h2>
-        <OrbitGlowButton href="/register" size="lg">
-          <span>🚀 Get started free — 3 summaries/week</span>
-        </OrbitGlowButton>
+        <p className="skimbly-closing-sub">Turn any 3-hour lecture or podcast into visual cards, mind maps, and colorful notes in 20 seconds.</p>
+        <div className="skimbly-closing-actions">
+          <Link href="/register" className="btn btn-primary btn-lg">
+            <span>Start free — 3 summaries/week &rarr;</span>
+          </Link>
+          <a href="#pricing" className="btn btn-lg skimbly-demo-chip">
+            See pricing
+          </a>
+        </div>
       </section>
 
       {/* Footer SEO Programmatic Pillar Hubs */}
@@ -300,6 +308,7 @@ export default function Home() {
         </div>
         <span className="muted small">© {new Date().getFullYear()} vidvisual</span>
       </footer>
+      <div className="skimbly-footer-wordmark" aria-hidden="true">vidvisual</div>
     </>
   );
 }

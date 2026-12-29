@@ -465,3 +465,195 @@ html[data-theme='dark'] .site-foot {
 /* Links */
 a { color: #155dfc !important; }
 html[data-theme='dark'] a { color: #51a2ff !important; }
+
+
+/* ─── 9. Skimbly Full-Page Layout Structure (Centered Hero, Demo Stage, Split FAQ, Closing CTA, Wordmark) ─ */
+.skimbly-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  max-width: 1180px !important;
+  gap: 32px !important;
+  padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 32px) clamp(48px, 6vw, 80px) !important;
+}
+
+.skimbly-hero-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 880px !important;
+}
+
+.skimbly-hero-copy h1 {
+  max-width: 18ch !important;
+  margin: 0 auto 16px !important;
+  font-size: clamp(2.3rem, 5.2vw, 3.85rem) !important;
+  line-height: 1.08 !important;
+}
+
+.skimbly-hero-sub {
+  max-width: 58ch !important;
+  margin: 0 auto 8px !important;
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem) !important;
+  color: #52525b !important;
+}
+
+html[data-theme='dark'] .skimbly-hero-sub {
+  color: #a1a1aa !important;
+}
+
+.skimbly-hero-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 4px 14px 4px 5px !important;
+  border-radius: 9999px !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  margin-bottom: 18px !important;
+}
+
+.hero-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, transparent 52%),
+              linear-gradient(180deg, #51a2ff 0%, #155dfc 55%, #1447e6 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.skimbly-hero-gen-wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 8px auto 0;
+  text-align: left;
+}
+
+/* Skimbly Blue Gradient .demo-stage framing the Hero Visual Demo */
+.skimbly-demo-stage {
+  width: 100% !important;
+  max-width: 1060px !important;
+  transform: none !important;
+  padding: clamp(14px, 2.5vw, 24px) !important;
+  border-radius: 24px !important;
+  background: var(--sk-stage-grad) !important;
+  box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.08), 0 28px 60px -24px rgba(21, 93, 252, 0.35) !important;
+  text-align: left !important;
+}
+
+.skimbly-demo-stage .hero-demo-instant-bar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0a0a0a !important;
+  border: 0 !important;
+}
+
+html[data-theme='dark'] .skimbly-demo-stage .hero-demo-instant-bar {
+  background: rgba(17, 17, 19, 0.92) !important;
+  color: #f5f5f6 !important;
+}
+
+/* Skimbly Split FAQ Layout (sticky left heading, right accordion stack) */
+.skimbly-faq-split {
+  display: grid !important;
+  grid-template-columns: 0.78fr 1.22fr !important;
+  gap: clamp(24px, 4vw, 56px) !important;
+  align-items: start !important;
+  text-align: left !important;
+}
+
+.skimbly-faq-left {
+  position: sticky;
+  top: 96px;
+}
+
+.skimbly-faq-left h2 {
+  text-align: left !important;
+  margin: 0 0 10px !important;
+  font-size: clamp(1.9rem, 3.8vw, 3rem) !important;
+}
+
+.skimbly-faq-right {
+  display: grid;
+  gap: 12px;
+}
+
+.skimbly-faq-right details {
+  margin: 0 !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 860px) {
+  .skimbly-faq-split {
+    grid-template-columns: 1fr !important;
+  }
+  .skimbly-faq-left {
+    position: static;
+    text-align: center !important;
+  }
+  .skimbly-faq-left h2 {
+    text-align: center !important;
+  }
+}
+
+/* Skimbly Closing CTA Banner */
+.skimbly-closing-cta {
+  padding: clamp(40px, 6vw, 72px) clamp(20px, 4vw, 48px) !important;
+  text-align: center !important;
+}
+
+.skimbly-closing-sub {
+  max-width: 52ch;
+  margin: 0 auto 24px;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 1.05rem;
+}
+
+.skimbly-closing-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.skimbly-demo-chip {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.skimbly-demo-chip:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+}
+
+/* Oversized Skimbly Footer Wordmark */
+.skimbly-footer-wordmark {
+  font-family: 'Cal Sans', 'Satoshi', sans-serif;
+  font-size: clamp(4.5rem, 16vw, 13rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+  padding: 8px 0 20px;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.08) 0%, rgba(10, 10, 10, 0.01) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html[data-theme='dark'] .skimbly-footer-wordmark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.01) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
