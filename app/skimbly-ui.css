@@ -1,0 +1,467 @@
+/* ============================================================================
+   SKIMBLY DESIGN SYSTEM — EXACT EXTRACTION & APPLICATION
+   ────────────────────────────────────────────────────────────────────────────
+   Source: https://skimbly.com (Tailwind v4.3.3 design tokens)
+   Safety switch tag: `skimbly-update`
+   To disable: remove `import './skimbly-ui.css'` from `app/layout.js`.
+   ============================================================================ */
+
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,800,700,600,500,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&display=swap');
+
+:root {
+  --sk-bg: #fafafa;
+  --sk-floor: #f4f4f5;
+  --sk-surface: #ffffff;
+  --sk-subtle: #f4f4f5;
+  --sk-fg: #0a0a0a;
+  --sk-muted: #52525b;
+  --sk-faint: #71717a;
+  --sk-line: rgba(10, 10, 10, 0.08);
+  --sk-line-strong: rgba(10, 10, 10, 0.16);
+  --sk-brand: #155dfc;
+  --sk-brand-400: #51a2ff;
+  --sk-brand-600: #1447e6;
+  --sk-brand-700: #193cb8;
+  --sk-ring: 0 0 0 1px rgba(10, 10, 10, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04), 0 3px 10px -4px rgba(0, 0, 0, 0.08);
+  --sk-stage-grad: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+                   linear-gradient(180deg, #51a2ff 0%, #155dfc 55%, #1447e6 100%);
+}
+
+html[data-theme='dark'] {
+  --sk-bg: #0a0a0b;
+  --sk-floor: #0a0a0b;
+  --sk-surface: #111113;
+  --sk-subtle: #18181b;
+  --sk-fg: #f5f5f6;
+  --sk-muted: #a1a1aa;
+  --sk-faint: #71717a;
+  --sk-line: rgba(255, 255, 255, 0.08);
+  --sk-line-strong: rgba(255, 255, 255, 0.14);
+  --sk-ring: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.50);
+  --board: #0a0a0b;
+  --paper: #111113;
+  --ink: #f5f5f6;
+  --ink-soft: #a1a1aa;
+  --line: rgba(255, 255, 255, 0.08);
+  --blue: #51a2ff;
+}
+
+/* ─── 1. Body & Typography (Cal Sans display + Satoshi UI) ───────────────── */
+body {
+  font-family: 'Satoshi', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: #fafafa !important;
+  background-image: none !important;
+  color: #0a0a0a !important;
+}
+
+html[data-theme='dark'] body {
+  background-color: #0a0a0b !important;
+  background-image: radial-gradient(900px 720px at 50% 0, rgba(255, 255, 255, 0.06) 0%, transparent 70%) !important;
+  background-attachment: scroll !important;
+  color: #f5f5f6 !important;
+}
+
+.vv-hand,
+.hero h1,
+.hero-copy h1,
+.section h2,
+.auth h1,
+.final h2,
+.lib-title,
+.upgrade h2,
+.legal-hero h1 {
+  font-family: 'Cal Sans', 'Plus Jakarta Sans', 'Satoshi', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Dark mode metallic H1 like Skimbly .hero-metal */
+html[data-theme='dark'] .hero h1,
+html[data-theme='dark'] .hero-copy h1 {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f1f1 34%, #b9b9b9 72%, #8a8a8a 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+html:not([data-theme='dark']) .hero h1,
+html:not([data-theme='dark']) .hero-copy h1,
+html:not([data-theme='dark']) .section h2 {
+  color: #0a0a0a !important;
+}
+
+html[data-theme='dark'] .section h2,
+html[data-theme='dark'] .lib-title,
+html[data-theme='dark'] .upgrade h2 {
+  color: #f5f5f6 !important;
+  background: none !important;
+  -webkit-text-fill-color: unset !important;
+}
+
+/* ─── 2. Navbar — Skimbly Full-Width Sticky Header ───────────────────────── */
+.nav {
+  position: sticky !important;
+  top: 0 !important;
+  left: unset !important;
+  right: unset !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 72px !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 clamp(16px, 4vw, 48px) !important;
+  background: rgba(250, 250, 250, 0.82) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.08) !important;
+  box-shadow: none !important;
+  z-index: 900 !important;
+}
+
+html[data-theme='dark'] .nav {
+  background: rgba(10, 10, 11, 0.82) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+.brand {
+  font-family: 'Cal Sans', 'Satoshi', sans-serif !important;
+  font-size: 1.45rem !important;
+  font-weight: 600 !important;
+  color: #0a0a0a !important;
+}
+
+html[data-theme='dark'] .brand {
+  color: #f5f5f6 !important;
+}
+
+.nav-links {
+  gap: 18px !important;
+}
+
+.nav-links a:not(.btn),
+.nav-links button:not(.btn),
+.nav-links .link {
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: #52525b !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  transition: color 0.15s ease, background 0.15s ease !important;
+}
+
+.nav-links a:not(.btn):hover,
+.nav-links button:not(.btn):hover {
+  color: #0a0a0a !important;
+  background: rgba(10, 10, 10, 0.04) !important;
+}
+
+html[data-theme='dark'] .nav-links a:not(.btn),
+html[data-theme='dark'] .nav-links button:not(.btn),
+html[data-theme='dark'] .nav-links .link {
+  color: #a1a1aa !important;
+}
+
+html[data-theme='dark'] .nav-links a:not(.btn):hover,
+html[data-theme='dark'] .nav-links button:not(.btn):hover {
+  color: #f5f5f6 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Reset top padding since header is sticky (not fixed) */
+.hero {
+  padding-top: clamp(32px, 5vw, 68px) !important;
+}
+.dash,
+.auth,
+.legal-page {
+  padding-top: clamp(28px, 4vw, 56px) !important;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    height: 62px !important;
+    width: 100% !important;
+    top: 0 !important;
+    padding: 0 14px !important;
+  }
+  .hero {
+    padding-top: 24px !important;
+  }
+  .dash,
+  .auth,
+  .legal-page {
+    padding-top: 24px !important;
+  }
+}
+
+/* ─── 3. Buttons — Skimbly Pill CTAs ─────────────────────────────────────── */
+.btn-primary,
+.nav .btn-primary {
+  background: linear-gradient(180deg, #3f3f46 0%, #18181b 55%, #0a0a0a 100%) !important;
+  border: 1px solid #18181b !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  font-weight: 550 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  transition: transform 0.15s ease, filter 0.15s ease !important;
+}
+
+.btn-primary:hover:not(:disabled),
+.nav .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.12) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+html[data-theme='dark'] .btn-primary,
+html[data-theme='dark'] .nav .btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f6f7 50%, #e4e4e7 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  color: #0a0a0a !important;
+}
+
+html[data-theme='dark'] .btn-primary:hover:not(:disabled),
+html[data-theme='dark'] .nav .btn-primary:hover:not(:disabled) {
+  background: #ffffff !important;
+  color: #000000 !important;
+  filter: none !important;
+}
+
+.btn:not(.btn-primary) {
+  background: #ffffff !important;
+  border: 1px solid rgba(10, 10, 10, 0.12) !important;
+  color: #0a0a0a !important;
+  border-radius: 9999px !important;
+  font-weight: 550 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.btn:not(.btn-primary):hover:not(:disabled) {
+  background: #f4f4f5 !important;
+  border-color: rgba(10, 10, 10, 0.22) !important;
+}
+
+html[data-theme='dark'] .btn:not(.btn-primary) {
+  background: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f5f5f6 !important;
+}
+
+html[data-theme='dark'] .btn:not(.btn-primary):hover:not(:disabled) {
+  background: #27272a !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* ─── 4. Skimbly Double-Layered Surface Cards (.layer-outer > .layer-inner) ─ */
+.hero-generator-box,
+.hero-generator-box.glass-hero-card,
+.info-card,
+.stat-pill,
+.answer-box,
+.podcast-showcase,
+.podcast-timeline-item,
+.comparison-wrap,
+.library li,
+.modal-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(10, 10, 10, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 0 0 4px #f4f4f5, 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.10) !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme='dark'] .hero-generator-box,
+html[data-theme='dark'] .hero-generator-box.glass-hero-card,
+html[data-theme='dark'] .info-card,
+html[data-theme='dark'] .stat-pill,
+html[data-theme='dark'] .answer-box,
+html[data-theme='dark'] .podcast-showcase,
+html[data-theme='dark'] .podcast-timeline-item,
+html[data-theme='dark'] .comparison-wrap,
+html[data-theme='dark'] .library li,
+html[data-theme='dark'] .modal-card {
+  background: #111113 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 0 0 4px #080809, 0 1px 2px rgba(0, 0, 0, 0.50) !important;
+}
+
+.info-card h3 { color: #0a0a0a !important; font-family: 'Satoshi', sans-serif !important; }
+.info-card p  { color: #52525b !important; }
+html[data-theme='dark'] .info-card h3 { color: #f5f5f6 !important; }
+html[data-theme='dark'] .info-card p  { color: #a1a1aa !important; }
+
+.stat-pill-num { color: #155dfc !important; }
+html[data-theme='dark'] .stat-pill-num { color: #51a2ff !important; }
+.stat-pill-label { color: #52525b !important; }
+html[data-theme='dark'] .stat-pill-label { color: #a1a1aa !important; }
+
+/* Hero Announcement Pill */
+.hero-pill {
+  background: #ffffff !important;
+  border: 1px solid rgba(10, 10, 10, 0.09) !important;
+  color: #52525b !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html[data-theme='dark'] .hero-pill {
+  background: #111113 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  color: #a1a1aa !important;
+}
+
+/* Inputs & Selects (.field-control) */
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(10, 10, 10, 0.12) !important;
+  color: #0a0a0a !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+input:focus, select:focus {
+  border-color: #155dfc !important;
+  box-shadow: 0 0 0 3px #dbeafe !important;
+}
+
+html[data-theme='dark'] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme='dark'] select {
+  background: #18181b !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f5f5f6 !important;
+}
+
+html[data-theme='dark'] input:focus,
+html[data-theme='dark'] select:focus {
+  border-color: #155dfc !important;
+  box-shadow: 0 0 0 3px rgba(20, 71, 230, 0.40) !important;
+}
+
+/* ─── 5. Pricing Cards — Skimbly .plan-card & .plan-card-hi ──────────────── */
+.plan {
+  background: #f4f4f5 !important;
+  border: 1px solid rgba(10, 10, 10, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html[data-theme='dark'] .plan {
+  background: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Highlighted Pro Card: Skimbly's signature black card + blue gradient top! */
+.plan-hot {
+  background: linear-gradient(180deg, #155dfc 0%, #193cb8 140px, #000000 140px, #000000 100%) !important;
+  border: 1px solid #262626 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 1px #262626, 0 2px 8px rgba(0, 0, 0, 0.15), 0 28px 50px -22px rgba(0, 0, 0, 0.55) !important;
+}
+
+.plan-hot h3,
+.plan-hot .plan-current-amount,
+.plan-hot .plan-period,
+.plan-hot .plan-now-prefix,
+.plan-hot ul li,
+.plan-hot .plan-original-price {
+  color: #ffffff !important;
+}
+
+.plan-hot .btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f6f7 50%, #e4e4e7 100%) !important;
+  color: #0a0a0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+.plan-tag {
+  background: #155dfc !important;
+  color: #ffffff !important;
+}
+.plan-tag-value {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+
+/* ─── 6. FAQ — Skimbly .faq-row (Inverts Background on Open!) ────────────── */
+.faq details {
+  background: #ffffff !important;
+  border: 1px solid rgba(10, 10, 10, 0.06) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(24, 24, 28, 0.04), 0 14px 32px -18px rgba(24, 24, 28, 0.14) !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.faq summary { color: #1c1c1c !important; }
+.faq p { color: #52525b !important; }
+
+.faq details[open] {
+  background: #1c1c1c !important;
+  border-color: #1c1c1c !important;
+  box-shadow: 0 8px 28px -12px rgba(10, 10, 12, 0.55) !important;
+}
+
+.faq details[open] summary { color: #ffffff !important; }
+.faq details[open] p { color: rgba(255, 255, 255, 0.72) !important; }
+
+html[data-theme='dark'] .faq details {
+  background: #161616 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+}
+html[data-theme='dark'] .faq summary { color: #ffffff !important; }
+html[data-theme='dark'] .faq p { color: rgba(255, 255, 255, 0.70) !important; }
+
+html[data-theme='dark'] .faq details[open] {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.70) !important;
+}
+html[data-theme='dark'] .faq details[open] summary { color: #141414 !important; }
+html[data-theme='dark'] .faq details[open] p { color: #5a5a5a !important; }
+
+/* ─── 7. Closing CTA (.final) — Skimbly Blue .demo-stage Gradient Card ───── */
+.final {
+  background: var(--sk-stage-grad) !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 0 0 1px var(--sk-line), 0 24px 60px -24px rgba(21, 93, 252, 0.45) !important;
+}
+
+.final::before { display: none !important; }
+
+.final h2 {
+  color: #ffffff !important;
+  background: none !important;
+  -webkit-text-fill-color: unset !important;
+}
+
+.final .btn,
+.final .wensity-orbit-inner {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* ─── 8. Footer — Skimbly Radial Gradient Floor ──────────────────────────── */
+.site-foot {
+  background: radial-gradient(ellipse 90% 70% at 50% -10%, #ffffff 0%, #f4f4f5 72%) !important;
+  border-top: 1px solid rgba(10, 10, 10, 0.08) !important;
+}
+
+html[data-theme='dark'] .site-foot {
+  background: radial-gradient(ellipse 90% 70% at 50% -10%, #15151b 0%, #0a0a0b 72%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Links */
+a { color: #155dfc !important; }
+html[data-theme='dark'] a { color: #51a2ff !important; }
